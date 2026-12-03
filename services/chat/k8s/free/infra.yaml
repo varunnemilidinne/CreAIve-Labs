@@ -1,0 +1,70 @@
+# Free hosting (Oracle Cloud Always Free + k3s): Redis and Temporal run inside the cluster with persistent disks.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: redis-data, namespace: creaive-chat}
+spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 1Gi}}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: redis, namespace: creaive-chat}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: redis}}
+  template:
+    metadata: {labels: {app: redis}}
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          args: ["--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+          ports: [{containerPort: 6379}]
+          volumeMounts: [{name: data, mountPath: /data}]
+          resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {memory: 320Mi}}
+      volumes: [{name: data, persistentVolumeClaim: {claimName: redis-data}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: redis, namespace: creaive-chat}
+spec: {selector: {app: redis}, ports: [{port: 6379}]}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: temporal-data, namespace: creaive-chat}
+spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 2Gi}}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: temporal, namespace: creaive-chat}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: temporal}}
+  template:
+    metadata: {labels: {app: temporal}}
+    spec:
+      containers:
+        - name: temporal
+          image: temporalio/temporal:latest
+          # single-node Temporal server with its state on a persistent disk (SQLite file)
+          args: ["server", "start-dev", "--ip", "0.0.0.0", "--db-filename", "/data/temporal.db", "--headless"]
+          ports: [{containerPort: 7233}]
+          volumeMounts: [{name: data, mountPath: /data}]
+          resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 768Mi}}
+      volumes: [{name: data, persistentVolumeClaim: {claimName: temporal-data}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: temporal, namespace: creaive-chat}
+spec: {selector: {app: temporal}, ports: [{port: 7233, name: grpc}]}
+---
+# Let's Encrypt certificates for chat.creaivelabs.com (cert-manager installed once by setup-free.sh)
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata: {name: letsencrypt}
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: hello@creaivelabs.com
+    privateKeySecretRef: {name: letsencrypt-account}
+    solvers: [{http01: {ingress: {ingressClassName: traefik}}}]

@@ -1,0 +1,30 @@
+name: Intelligence workflows dispatch
+
+# Advances durable workflows (onboarding, research, observation windows) that
+# are due. Vercel Hobby allows only daily crons, so GitHub drives this.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: intelligence-dispatch
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Advance due workflows
+        env:
+          SECRET: ${{ secrets.NOTIFY_DISPATCH_SECRET }}
+          APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
+        run: |
+          base=$(echo "${APP_URL:-https://app.creaivelabs.com}" | sed 's/\\n//g' | tr -d '[:space:]')
+          code=$(curl -s -o out.json -w "%{http_code}" -X POST "$base/api/intelligence/v1/workflows/dispatch" -H "Authorization: Bearer $SECRET" --max-time 290)
+          cat out.json; echo; echo "HTTP $code"
+          test "$code" = "200"

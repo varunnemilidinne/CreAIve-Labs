@@ -1,0 +1,23 @@
+# One canary pod behind the same Service (about 1/3 of traffic at 2 stable replicas). CI deploys it first,
+# smoke-tests it, then rolls the stable Deployment to the same image and scales the canary to zero.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: chat-api-canary, namespace: creaive-chat, labels: {app: chat-api}}
+spec:
+  replicas: 0
+  selector: {matchLabels: {app: chat-api, track: canary}}
+  template:
+    metadata: {labels: {app: chat-api, track: canary}}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: api
+          image: ghcr.io/creaivelabs-test/creaive-chat:IMAGE_TAG
+          ports: [{containerPort: 8080, name: http}]
+          envFrom: [{configMapRef: {name: chat-config}}, {secretRef: {name: chat-secrets}}]
+          resources: {requests: {cpu: 250m, memory: 384Mi}, limits: {cpu: "1", memory: 768Mi}}
+          readinessProbe: {httpGet: {path: /readyz, port: http}, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 10}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]

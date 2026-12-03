@@ -1,0 +1,43 @@
+# Full local stack: Redis, Temporal (dev server), Jaeger (OpenTelemetry traces UI at http://localhost:16686),
+# the chat API, the monitoring worker and the Temporal worker. Postgres/pgvector is the shared Supabase project.
+#   docker compose -f services/chat/docker-compose.yml --env-file .env.chat up --build
+name: creaive-chat
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s}
+  temporal:
+    image: temporalio/temporal:latest
+    command: ["server", "start-dev", "--ip", "0.0.0.0", "--ui-ip", "0.0.0.0"]
+    ports: ["7233:7233", "8233:8233"]
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment: {COLLECTOR_OTLP_ENABLED: "true"}
+    ports: ["16686:16686", "4318:4318"]
+  api:
+    build: {context: ../.., dockerfile: services/chat/Dockerfile}
+    image: creaive-chat:local
+    env_file: [../../.env.chat]
+    environment: &env
+      REDIS_URL: redis://redis:6379/0
+      TEMPORAL_ADDRESS: temporal:7233
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      CHAT_ENV: local
+    ports: ["8080:8080"]
+    depends_on: {redis: {condition: service_healthy}, temporal: {condition: service_started}, jaeger: {condition: service_started}}
+  temporal-worker:
+    image: creaive-chat:local
+    command: ["python", "-m", "creaive_chat.worker"]
+    env_file: [../../.env.chat]
+    environment: *env
+    depends_on: [api, temporal]
+    restart: on-failure
+    healthcheck: {disable: true}
+  worker:
+    image: creaive-chat:local
+    command: ["python", "-m", "creaive_chat.monitor"]
+    env_file: [../../.env.chat]
+    environment: *env
+    depends_on: [api]
+    healthcheck: {disable: true}

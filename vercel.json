@@ -1,0 +1,83 @@
+{
+  "functions": {
+    "api/cv_measure.py": {
+      "maxDuration": 60
+    },
+    "api/cnn_measure.py": {
+      "maxDuration": 60
+    },
+    "app/api/landscaping/auto-measure/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/build-business/route.ts": {
+      "maxDuration": 300
+    },
+    "app/api/admin/seed-knowledge-base/route.ts": {
+      "maxDuration": 300
+    },
+    "api/ops_metrics.py": {
+      "maxDuration": 60,
+      "includeFiles": "{app/api/**/route.ts,package-lock.json}"
+    },
+    "api/intelligence.py": {
+      "maxDuration": 300,
+      "includeFiles": "backend/app/**"
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cleanup-photos",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/cron/health-check",
+      "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/cron/auto-complete",
+      "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/cron/daily-brain",
+      "schedule": "0 14 * * *"
+    },
+    {
+      "path": "/api/cron/overdue",
+      "schedule": "0 14 * * *"
+    },
+    {
+      "path": "/api/rebook",
+      "schedule": "0 15 * * *"
+    },
+    {
+      "path": "/api/cron/sms-fire",
+      "schedule": "0 16 * * *"
+    },
+    {
+      "path": "/api/cron/social-fire",
+      "schedule": "0 17 * * *"
+    },
+    {
+      "path": "/api/reviews/auto-send",
+      "schedule": "0 23 * * *"
+    },
+    {
+      "path": "/api/google-business/weekly-post",
+      "schedule": "0 14 * * 1"
+    },
+    {
+      "path": "/api/cron/monthly-report",
+      "schedule": "0 13 1 * *"
+    },
+    {
+      "path": "/api/ops_metrics",
+      "schedule": "30 12 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/intelligence/:path*",
+      "destination": "/api/intelligence?__path=:path*"
+    }
+  ]
+}

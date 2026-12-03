@@ -1,0 +1,29 @@
+name: AI load test
+
+# On-demand k6 load test against token-free runtime paths (SQL-first answers).
+on:
+  workflow_dispatch:
+    inputs:
+      tenant:
+        description: "Tenant id to query (read-only)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grafana/setup-k6-action@v1
+      - name: Run k6
+        env:
+          TOKEN: ${{ secrets.INTELLIGENCE_SERVICE_TOKEN }}
+        run: k6 run --summary-export=k6-summary.json -e BASE=https://app.creaivelabs.com -e TOKEN="$TOKEN" -e TENANT="${{ github.event.inputs.tenant }}" backend/loadtests/intelligence.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k6-summary
+          path: k6-summary.json

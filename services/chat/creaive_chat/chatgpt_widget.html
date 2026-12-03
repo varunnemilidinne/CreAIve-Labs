@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreAIve Labs</title>
+<style>
+:root{--bg:#ffffff;--fg:#111114;--muted:#5f6170;--line:#e6e6eb;--soft:#f6f6f8;--red:#dc2626;--red-ink:#ffffff;--ok:#15803d}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#f4f4f6;--muted:#a3a5b1;--line:#2c2c33;--soft:#1d1d21;--red:#ef4444;--ok:#4ade80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{padding:18px 18px 16px}
+.head{display:flex;align-items:center;gap:12px}
+.head svg{width:40px;height:40px;flex:none}
+.name{font-weight:800;font-size:19px;letter-spacing:-.3px}.name b{color:var(--red)}
+.tag{color:var(--muted);font-size:13.5px}
+h3{margin:18px 0 8px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+li .dot{width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:7px;flex:none}
+li small{display:block;color:var(--muted);font-size:12.5px}
+.lead{margin:14px 0 0;font-size:14px;font-weight:600}
+li b{display:block;font-size:14px}
+#needs li{background:none;border:0;padding:2px 0}
+.price{margin-top:12px;font-size:13.5px;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}
+label.full{grid-column:1/-1}
+input,textarea,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 14px;width:100%}
+textarea{border-radius:14px;resize:vertical;min-height:58px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--red);outline-offset:-1px}
+button{grid-column:1/-1;font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px;background:var(--red);color:var(--red-ink);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.note a{color:inherit}
+.err{color:var(--red);font-size:13px;grid-column:1/-1;min-height:1em}
+.done{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:4px}
+.done b{color:var(--ok)}
+.link{background:none;border:1px solid var(--line);color:var(--fg);margin-top:10px;width:100%}
+@media (max-width:480px){form{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap" id="app">
+  <div class="head">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#0d0d0d"/><line x1="16" y1="15.5" x2="16" y2="9" stroke="#c03030" stroke-width="1.1" stroke-linecap="round"/><line x1="16" y1="15.5" x2="22.5" y2="20" stroke="#c03030" stroke-width="1.1" stroke-linecap="round"/><line x1="16" y1="15.5" x2="9.5" y2="20" stroke="#c03030" stroke-width="1.1" stroke-linecap="round"/><circle cx="16" cy="7.5" r="2.2" fill="#e05555"/><circle cx="22.5" cy="20.5" r="1.9" fill="#c03535"/><circle cx="9.5" cy="20.5" r="1.9" fill="#c03535"/><circle cx="16" cy="15.5" r="3.2" fill="#cc2020"/><circle cx="16" cy="15.5" r="1.6" fill="#ff7070"/></svg>
+    <div><div class="name">Cre<b>AI</b>ve Labs</div><div class="tag" id="tagline">The AI operating system for local service businesses</div></div>
+  </div>
+  <div id="askBox">
+    <h3>What's your business?</h3>
+    <form id="ask" novalidate style="grid-template-columns:1fr auto">
+      <input name="trade" maxlength="200" placeholder="e.g. landscaping, pet grooming, HVAC, restaurant">
+      <button type="submit" style="grid-column:auto;padding:10px 18px">See how it helps &rarr;</button>
+    </form>
+  </div>
+  <p class="lead" id="lead">Every step you do by hand, done by AI - on a dashboard built for your business.</p>
+  <h3 id="fitTitle">What you get</h3>
+  <ul id="fit"></ul>
+  <div id="needsBox" style="display:none"><h3 id="needsTitle">Built for your business</h3><ul id="needs"></ul></div>
+  <div class="price" id="price"></div>
+  <h3>Build your operating system</h3>
+  <div id="buildBox">
+    <form id="build" novalidate>
+      <label class="full">Store name *<input name="store" autocomplete="organization" maxlength="120" placeholder="e.g. Green Acres Lawn Care"></label>
+      <label class="full">Business type<select name="kind"><option value="restaurant">Restaurant</option><option value="grooming">Pet Grooming</option><option value="landscaping">Landscaping</option><option value="contractor">Contractor</option><option value="plumber">Plumber / HVAC</option><option value="spa">Spa &amp; Salon</option><option value="dental">Dental Clinic</option><option value="clinic">Medical Clinic</option><option value="auto">Auto Repair</option><option value="autodetail">Auto Detailing</option><option value="cleaning">Cleaning Service</option><option value="realestate">Real Estate</option><option value="gym">Gym / Fitness</option><option value="foodtruck">Food Truck</option><option value="photography">Photography</option><option value="tutoring">Tutoring / Academy</option><option value="nailsalon">Nail Salon</option><option value="barbershop">Barbershop</option><option value="catering">Catering</option><option value="retail">Retail Shop</option><option value="other">Other Business</option></select></label>
+      <label>Street address *<input name="street" autocomplete="address-line1" maxlength="160" placeholder="1428 Oakmont Dr"></label>
+      <label>City, State, ZIP *<input name="city" autocomplete="address-level2" maxlength="120" placeholder="Herndon, VA 20170"></label>
+      <label>Store phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label>Website (optional)<input name="site" autocomplete="url" maxlength="200" placeholder="yourstore.com"></label>
+      <label class="full">Describe your business *<textarea name="desc" maxlength="1000" placeholder="e.g. We do lawn mowing, trimming and full landscaping in Herndon, VA with 2 crews. Open Mon-Sat 8am-5pm."></textarea></label>
+      <div class="err" id="buildErr"></div>
+      <button type="submit" id="buildGo">Continue to create my login &rarr;</button>
+    </form>
+  </div>
+  <div class="note">Opens CreAIve Labs with these details filled in. Your email and password are created there; ChatGPT never sees your password.</div>
+  <h3>Prefer a call? Book a free demo</h3>
+  <div id="formBox">
+    <form id="demo" novalidate>
+      <label>Your name<input name="name" autocomplete="name" maxlength="120"></label>
+      <label>Business name<input name="business" autocomplete="organization" maxlength="160"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label class="full">What do you need help with?<textarea name="need" maxlength="400"></textarea></label>
+      <div class="err" id="err"></div>
+      <button type="submit" id="send">Book my free demo &rarr;</button>
+    </form>
+  </div>
+  <div class="note">Free 30-minute call. Or visit <a href="#" id="site">creaivelabs.com &#8599;</a>. Your details go only to CreAIve Labs to set up the call.</div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var SITE = "https://www.creaivelabs.com";
+  var SIGNUP = "https://app.creaivelabs.com/signup";
+  var nextId = 0, pending = {};
+
+  // MCP Apps bridge (JSON-RPC over postMessage); window.openai is ChatGPT's compatibility layer.
+  function request(method, params) {
+    return new Promise(function (resolve, reject) {
+      var id = ++nextId; pending[id] = { resolve: resolve, reject: reject };
+      window.parent.postMessage({ jsonrpc: "2.0", id: id, method: method, params: params }, "*");
+    });
+  }
+  function notify(method, params) { window.parent.postMessage({ jsonrpc: "2.0", method: method, params: params || {} }, "*"); }
+  window.addEventListener("message", function (e) {
+    if (e.source !== window.parent && e.source !== window.top) return;   // the host, or its sandbox proxy
+    var m = e.data; if (!m || m.jsonrpc !== "2.0") return;
+    if (m.id != null && !m.method && pending[m.id]) { var p = pending[m.id]; delete pending[m.id]; m.error ? p.reject(m.error) : p.resolve(m.result); return; }
+    if (m.method === "ui/notifications/tool-result" && m.params) render(m.params.structuredContent);
+    // Host requests (ping, ui/resource-teardown) must be answered or the host gives up on the card.
+    if (m.method && m.id != null) window.parent.postMessage({ jsonrpc: "2.0", id: m.id, result: {} }, "*");
+  });
+  function callTool(name, args) {
+    if (window.openai && window.openai.callTool) return window.openai.callTool(name, args);
+    return request("tools/call", { name: name, arguments: args });
+  }
+  function openLink(url) {
+    if (window.openai && window.openai.openExternal) return window.openai.openExternal({ href: url });
+    return request("ui/open-link", { url: url });
+  }
+  function followUp(text) {
+    if (window.openai && window.openai.sendFollowUpMessage) return window.openai.sendFollowUpMessage({ prompt: text });
+    return request("ui/message", { role: "user", content: [{ type: "text", text: text }] });
+  }
+  function resize() { notify("ui/notifications/size-changed", { height: document.documentElement.scrollHeight }); }
+
+  function el(tag, text, cls) { var n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; }
+
+  function render(data) {
+    if (!data) return;
+    var list = document.getElementById("fit"); list.textContent = "";
+    var items = (data.blocks && data.blocks.length ? data.blocks : data.highlights) || [];
+    var biz = data.trade_label ? data.trade_label.toLowerCase() : "";
+    document.getElementById("fitTitle").textContent = "What you get";
+    if (biz) document.getElementById("tagline").textContent = "The AI operating system for your " + biz + " business - one login";
+    items.forEach(function (it) {
+      var li = el("li"); li.appendChild(el("span", "", "dot"));
+      var box = el("div"); box.appendChild(el("b", it.title)); if (it.detail) box.appendChild(el("small", it.detail));
+      li.appendChild(box); list.appendChild(li);
+    });
+    var needs = data.needs || [], nl = document.getElementById("needs"); nl.textContent = "";
+    needs.slice(0, 3).forEach(function (n) { var li = el("li"); li.appendChild(el("span", "", "dot")); li.appendChild(el("small", n)); nl.appendChild(li); });
+    document.getElementById("needsTitle").textContent = "Built for your " + (biz ? biz + " business" : "business");
+    document.getElementById("needsBox").style.display = needs.length ? "" : "none";
+    if (data.pricing) document.getElementById("price").textContent = data.pricing;
+    if (data.trade_label) document.getElementById("askBox").style.display = "none";
+    var f = document.getElementById("demo");
+    if (data.trade_label && !f.need.value) f.need.value = "Set up CreAIve Labs for my " + data.trade_label.toLowerCase() + " business";
+    var b = document.getElementById("build"), pre = data.prefill || {};
+    if (b) {
+      // Fill only empty boxes, so nothing the person has typed is ever overwritten.
+      if (data.trade && !b.desc.value) b.desc.value = data.trade;
+      if (pre.store_name && !b.store.value) b.store.value = pre.store_name;
+      if (pre.street && !b.street.value) b.street.value = pre.street;
+      if (pre.city_state_zip && !b.city.value) b.city.value = pre.city_state_zip;
+      if (pre.phone && !b.phone.value) b.phone.value = pre.phone;
+      if (pre.website && !b.site.value) b.site.value = pre.website;
+      if (pre.business_type && !b.dataset.kindSet) b.kind.value = pre.business_type;
+    }
+    resize();
+  }
+
+  // Step 1, like a search form: the owner names their business; ChatGPT re-runs the app for that trade.
+  document.getElementById("ask").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = e.target.trade.value.trim(); if (t.length < 2) return;
+    followUp("Show me how CreAIve Labs would help my business: " + t);
+  });
+
+  // Build the OS: the store details are saved on CreAIve Labs for 30 minutes and the signup page opens with them
+  // filled in (the link carries a one-time code, never the details). The login is created on CreAIve Labs itself.
+  document.getElementById("build").kind.addEventListener("change", function (e) { e.target.form.dataset.kindSet = "1"; });
+  document.getElementById("build").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, err = document.getElementById("buildErr"), btn = document.getElementById("buildGo");
+    var v = { store_name: f.store.value.trim(), business_type: f.kind.value, street: f.street.value.trim(),
+              city_state_zip: f.city.value.trim(), phone: f.phone.value.trim(), website: f.site.value.trim(),
+              description: f.desc.value.trim() };
+    if (v.store_name.length < 2 || v.street.length < 3 || v.city_state_zip.length < 3) { err.textContent = "Please fill in the store name and address."; return; }
+    if (v.description.length < 10) { err.textContent = "Tell us a little more about what your business does."; return; }
+    err.textContent = ""; btn.disabled = true; btn.textContent = "Saving...";
+    callTool("save_signup_draft", v)
+      .then(function (res) {
+        var out = (res && (res.structuredContent || res)) || {};
+        if (!out.ok || !out.url) throw new Error(out.message || "failed");
+        openLink(out.url);
+        var box = document.getElementById("buildBox"); box.textContent = "";
+        var d = el("div", "", "done"); d.appendChild(el("b", "Details saved. ")); d.appendChild(document.createTextNode(out.message || ""));
+        var go = el("button", "Open CreAIve Labs to create my login \u2192", "link");
+        go.addEventListener("click", function () { openLink(out.url); });
+        box.appendChild(d); box.appendChild(go); resize();
+      })
+      .catch(function () {
+        // Could not save: still let the person continue, with only the description handed over.
+        btn.disabled = false; btn.textContent = "Continue to create my login \u2192";
+        err.textContent = "Could not save your details. Opening the signup page instead.";
+        openLink(SIGNUP + "?describe=" + encodeURIComponent(v.description.slice(0, 600)));
+      });
+  });
+
+  document.getElementById("site").addEventListener("click", function (e) { e.preventDefault(); openLink(SITE); });
+
+  document.getElementById("demo").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, err = document.getElementById("err"), btn = document.getElementById("send");
+    var email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Please enter a valid email."; return; }
+    err.textContent = ""; btn.disabled = true; btn.textContent = "Sending...";
+    callTool("request_demo", { name: f.name.value.trim(), business: f.business.value.trim(), email: email,
+                               phone: f.phone.value.trim(), need: f.need.value.trim() })
+      .then(function (res) {
+        var out = (res && (res.structuredContent || res)) || {};
+        if (!out.ok) throw new Error(out.message || "failed");
+        var box = document.getElementById("formBox"); box.textContent = "";
+        var d = el("div", "", "done"); d.appendChild(el("b", "Request sent. ")); d.appendChild(document.createTextNode(out.message || ""));
+        var pick = el("button", "Pick a time for your call →", "link");
+        pick.addEventListener("click", function () { openLink(out.booking_url || "https://cal.com/creaivelabs"); });
+        box.appendChild(d); box.appendChild(pick); resize();
+        if (window.openai && window.openai.setWidgetState) window.openai.setWidgetState({ demo_requested: true });
+      })
+      .catch(function () { err.textContent = "Could not send right now. Please email hello@creaivelabs.com."; btn.disabled = false; btn.textContent = "Book my free demo →"; });
+  });
+
+  // The MCP Apps handshake always runs: hosts (ChatGPT included) wait for "initialized" before showing the card,
+  // even when they also provide window.openai. A host may start listening only after this frame has loaded, and
+  // a hello sent before that is lost, so it is repeated until the host answers (hosts give up after about 5 s).
+  var ready = false, tries = 0;
+  function hello() {
+    if (ready || tries++ > 40) return;
+    request("ui/initialize", { protocolVersion: "2026-01-26", appInfo: { name: "CreAIve Labs", version: "1.0.0" }, appCapabilities: {} })
+      .then(function () { if (ready) return; ready = true; notify("ui/notifications/initialized"); resize(); })
+      .catch(function () {});
+    setTimeout(hello, 250);
+  }
+  hello();
+  if (window.openai) {
+    render(window.openai.toolOutput);
+    window.addEventListener("openai:set_globals", function () { render(window.openai.toolOutput); });
+  }
+})();
+</script>
+</body></html>

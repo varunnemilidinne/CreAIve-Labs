@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="MEDICAL">
+  <!-- Original creAIve Labs artwork. Icon: Lucide (ISC license). -->
+  <rect width="400" height="400" fill="#efe6d8"/>
+  <circle cx="200" cy="150" r="108" fill="none" stroke="#4a4441" stroke-width="12"/>
+  <circle cx="200" cy="150" r="88" fill="#0ea5e9"/>
+  <g transform="translate(144.8 94.8) scale(4.6)" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"></path><path d="M5 2v2"></path><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"></path><path d="M8 15a6 6 0 0 0 12 0v-3"></path><circle cx="20" cy="10" r="2"></circle></g>
+  <text x="200" y="302" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" letter-spacing="6" fill="#4a4441">MEDICAL</text>
+</svg>

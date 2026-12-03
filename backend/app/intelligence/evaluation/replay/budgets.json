@@ -1,0 +1,7 @@
+{
+ "_note": "Release budgets per task type. Floors are absolute; 'tolerance' is the allowed drop versus the last passing replay run.",
+ "phone_intake": {"outcome_accuracy_min": 0.85, "wrong_decision_max_rate": 0.1, "cost_per_case_max": 0.01, "latency_p95_ms_max": 8000, "tolerance": 0.05},
+ "os_generation": {"outcome_accuracy_min": 0.75, "cost_per_case_max": 2.0, "latency_p95_ms_max": 900000, "tolerance": 0.1},
+ "voice": {"e2e_p50_ms_max": 800, "e2e_p95_ms_max": 1500},
+ "calibration": {"max_ece_increase": 0.02}
+}

@@ -1,0 +1,88 @@
+name: Ops tests
+
+# Daily production measurements for /dashboard/ops. Every suite stores its
+# result in Supabase (public.ops_test_results). Nothing here writes business
+# data: signup calls are intercepted and load tests hit /api/ops/ping.
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  security-events: read
+
+env:
+  NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+  SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+  SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+  SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04   # Playwright 1.60 has no browsers for ubuntu-latest (26.04) yet
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci --no-audit --no-fund
+
+      # Monitoring storage only (create if not exists). Never touches business tables.
+      - name: Ensure monitoring tables
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          sql = open("sql/migration_ops_metrics.sql").read()
+          req = urllib.request.Request(
+              f"https://api.supabase.com/v1/projects/{os.environ['SUPABASE_PROJECT_REF'].strip()}/database/query",
+              data=json.dumps({"query": sql}).encode(), method="POST",
+              headers={"Authorization": "Bearer " + os.environ["SUPABASE_ACCESS_TOKEN"].strip(), "Content-Type": "application/json"})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              print("monitoring tables ready:", r.status)
+          PY
+
+      - name: Unit tests and AI evals
+        continue-on-error: true
+        run: |
+          mkdir -p ops-results
+          node --experimental-strip-types scripts/ops/unit.mjs > ops-results/unit.json
+          python scripts/ops/suites.py upload-unit ops-results/unit.json
+
+      - name: Journeys, fault injection, accessibility
+        continue-on-error: true
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test -c playwright.ops.config.ts || true
+          python scripts/ops/suites.py upload-playwright ops-playwright.json ops-a11y
+
+      - name: Lighthouse (lab page speed)
+        continue-on-error: true
+        run: |
+          npx --yes lighthouse@12 https://creaivelabs.com --quiet --output=json --output-path=ops-results/lighthouse.json \
+            --only-categories=performance --chrome-flags="--headless=new --no-sandbox"
+          python scripts/ops/suites.py upload-lighthouse ops-results/lighthouse.json
+
+      - name: API, database, tenant isolation, delivery
+        run: python scripts/ops/suites.py integration ttft db tenant ci deploy scans
+
+  traffic:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Load, spike, stress, soak
+        run: python scripts/ops/suites.py load spike stress soak

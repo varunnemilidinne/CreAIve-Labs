@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: chat-config, namespace: creaive-chat}
+data:
+  CHAT_ENV: production
+  CHAT_MODEL: claude-haiku-4-5-20251001
+  CHAT_ESCALATION_MODEL: claude-sonnet-4-6
+  CHAT_TASK_QUEUE: creaive-chat
+  CHAT_ALLOWED_ORIGINS: https://www.creaivelabs.com,https://creaivelabs.com
+  CHAT_DAILY_COST_CAP_USD: "5"
+  TEMPORAL_NAMESPACE: creaive.prod        # Temporal Cloud namespace
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability:4318
+---
+# Secret values are never committed. Create with:
+# kubectl -n creaive-chat create secret generic chat-secrets --from-env-file=.env.chat.prod
+# keys: SITE_CHAT_TOKEN CHAT_MCP_TOKEN ANTHROPIC_API_KEY NEXT_PUBLIC_SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY
+#       EMBED_FUNCTION_SECRET REDIS_URL TEMPORAL_ADDRESS TEMPORAL_API_KEY RESEND_API_KEY

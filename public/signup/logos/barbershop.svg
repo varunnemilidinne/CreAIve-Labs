@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="BARBERSHOP">
+  <!-- Original creAIve Labs artwork. Icon: Lucide (ISC license). -->
+  <rect width="400" height="400" fill="#efe6d8"/>
+  <circle cx="200" cy="150" r="108" fill="none" stroke="#4a4441" stroke-width="12"/>
+  <circle cx="200" cy="150" r="88" fill="#d97706"/>
+  <g transform="translate(144.8 94.8) scale(4.6)" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></g>
+  <text x="200" y="302" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="6" fill="#4a4441">BARBERSHOP</text>
+</svg>

@@ -1,0 +1,23 @@
+# Docker Desktop Kubernetes:  services/chat/k8s/local/up.sh
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [../base, infra.yaml]
+images:
+  - {name: ghcr.io/creaivelabs-test/creaive-chat, newName: creaive-chat, newTag: local}
+patches:
+  - target: {kind: ConfigMap, name: chat-config}
+    patch: |-
+      - {op: replace, path: /data/TEMPORAL_NAMESPACE, value: default}
+      - {op: replace, path: /data/CHAT_ENV, value: local-k8s}
+      - {op: replace, path: /data/OTEL_EXPORTER_OTLP_ENDPOINT, value: ""}
+  - target: {kind: Deployment}
+    patch: |-
+      - {op: add, path: /spec/template/spec/containers/0/imagePullPolicy, value: IfNotPresent}
+  - target: {kind: CronJob}
+    patch: |-
+      - {op: add, path: /spec/jobTemplate/spec/template/spec/containers/0/imagePullPolicy, value: IfNotPresent}
+  - target: {kind: Ingress}
+    patch: |-
+      $patch: delete
+      kind: Ingress
+      metadata: {name: chat-api, namespace: creaive-chat}

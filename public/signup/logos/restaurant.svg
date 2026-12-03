@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="RESTAURANT">
+  <!-- Original creAIve Labs artwork. Icon: Lucide (ISC license). -->
+  <rect width="400" height="400" fill="#efe6d8"/>
+  <circle cx="200" cy="150" r="108" fill="none" stroke="#4a4441" stroke-width="12"/>
+  <circle cx="200" cy="150" r="88" fill="#e05555"/>
+  <g transform="translate(144.8 94.8) scale(4.6)" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"></path><path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"></path><path d="m2.1 21.8 6.4-6.3"></path><path d="m19 5-7 7"></path></g>
+  <text x="200" y="302" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="6" fill="#4a4441">RESTAURANT</text>
+</svg>

@@ -1,0 +1,635 @@
+# Batch 2 — 500 suburban addresses for CNN training data
+# New cities/regions not in starter list
+# Mix of lot sizes, tree coverage, and climate zones
+
+# ── Phoenix / Scottsdale AZ ───────────────────────────────────────────────────
+8432 E Montecito Ave, Scottsdale AZ 85251
+4821 N Invergordon Rd, Paradise Valley AZ 85253
+6204 E Cheney Dr, Paradise Valley AZ 85253
+9601 N 56th St, Paradise Valley AZ 85253
+4132 E Orangewood Ave, Phoenix AZ 85018
+5204 N 30th St, Phoenix AZ 85016
+3618 E Camelback Rd, Phoenix AZ 85018
+8205 E Via De Ventura, Scottsdale AZ 85258
+7401 E McDonald Dr, Paradise Valley AZ 85253
+2204 E Missouri Ave, Phoenix AZ 85016
+6305 N 16th St, Phoenix AZ 85016
+4521 E Berridge Ln, Phoenix AZ 85018
+9821 N 54th St, Paradise Valley AZ 85253
+3205 E Rancho Dr, Phoenix AZ 85016
+11201 N 60th St, Scottsdale AZ 85254
+7821 E Foothill Dr, Scottsdale AZ 85255
+5618 N 66th Pl, Paradise Valley AZ 85253
+2805 E Marmora St, Phoenix AZ 85032
+6421 E Lincoln Dr, Paradise Valley AZ 85253
+10204 E Happy Valley Rd, Scottsdale AZ 85255
+
+# ── Las Vegas / Henderson NV ──────────────────────────────────────────────────
+2605 Brentwood Dr, Las Vegas NV 89134
+9201 Cresthaven Dr, Las Vegas NV 89134
+4821 Castle Pines Dr, Las Vegas NV 89135
+3204 Palomino Ln, Las Vegas NV 89120
+7605 Villa Palermo Dr, Las Vegas NV 89128
+1825 Serenity Hills Ct, Henderson NV 89012
+3021 Arrowwood Dr, Henderson NV 89014
+5418 Sagedale Dr, Henderson NV 89014
+8204 Rocky Shadow Ct, Henderson NV 89052
+2601 Rio Secco Dr, Las Vegas NV 89135
+4312 Camino Al Norte, North Las Vegas NV 89031
+6821 Winter Hawk Ln, Las Vegas NV 89149
+3218 Chandler Ave, Las Vegas NV 89121
+9401 Broken Oak Dr, Las Vegas NV 89148
+1604 Warm Springs Rd, Henderson NV 89014
+
+# ── Portland OR metro ─────────────────────────────────────────────────────────
+4521 SW View Point Terrace, Portland OR 97239
+2618 NE 33rd Ave, Portland OR 97212
+7801 SW Barnes Rd, Portland OR 97225
+3204 SE Ankeny St, Portland OR 97214
+5421 SW Westwood View, Portland OR 97225
+1205 NW Cornell Rd, Portland OR 97210
+8201 SW Hewett Blvd, Portland OR 97225
+2904 NE Alameda St, Portland OR 97212
+6518 SW Humphrey Blvd, Portland OR 97221
+4021 NE Knott St, Portland OR 97212
+9204 SW Corbett Ave, Portland OR 97219
+1821 NW Westover Rd, Portland OR 97210
+3618 SE Division St, Portland OR 97202
+7205 SW Terwilliger Blvd, Portland OR 97219
+5204 NE Halsey St, Portland OR 97213
+2205 Lake Oswego Rd, Lake Oswego OR 97035
+4821 Sunset Dr, Lake Oswego OR 97034
+6204 Childs Rd, Lake Oswego OR 97035
+1021 Worthington Dr, Lake Oswego OR 97034
+8604 SW 53rd Ave, Portland OR 97219
+
+# ── Salt Lake City UT ─────────────────────────────────────────────────────────
+1842 E Ramona Ave, Salt Lake City UT 84117
+4205 S 2300 E, Salt Lake City UT 84109
+2618 E 3900 S, Salt Lake City UT 84124
+7301 S 1300 E, Midvale UT 84047
+1205 E Millcreek Way, Salt Lake City UT 84106
+3421 E Evergreen Ave, Salt Lake City UT 84106
+5804 Holladay Blvd, Holladay UT 84121
+2204 E Sunrise Dr, Salt Lake City UT 84108
+9201 S Oak View Ct, Sandy UT 84070
+4512 S 1700 E, Salt Lake City UT 84117
+6821 S Crestwood Dr, Cottonwood Heights UT 84121
+3205 E Lakeview Dr, Salt Lake City UT 84117
+1821 E 4800 S, Salt Lake City UT 84117
+8204 S Highland Dr, Cottonwood Heights UT 84093
+2904 E 5400 S, Murray UT 84107
+5421 S 2700 E, Holladay UT 84124
+1205 Woodland Dr, Bountiful UT 84010
+4312 S Orchard Dr, Bountiful UT 84010
+7601 Knoll Dr, Bountiful UT 84010
+3021 S 900 E, Salt Lake City UT 84105
+
+# ── Nashville TN ──────────────────────────────────────────────────────────────
+4205 Wallace Ln, Nashville TN 37215
+1821 Tyne Blvd, Nashville TN 37215
+6312 Brookfield Dr, Nashville TN 37205
+3021 Hobbs Rd, Nashville TN 37215
+8401 Westlawn Dr, Nashville TN 37209
+2618 Granny White Pike, Nashville TN 37204
+5204 Golf Club Ln, Nashville TN 37215
+1205 Bradford Dr, Brentwood TN 37027
+4821 Hillsboro Pike, Nashville TN 37215
+7601 Holt Rd, Brentwood TN 37027
+3204 Warwick Dr, Nashville TN 37215
+9201 Old Hickory Blvd, Brentwood TN 37027
+1821 West End Ave, Nashville TN 37203
+6518 Old Harding Pike, Nashville TN 37205
+2904 Chickering Ln, Nashville TN 37215
+5421 Greer Rd, Brentwood TN 37027
+8205 Stonewall Dr, Brentwood TN 37027
+3421 Lone Oak Rd, Nashville TN 37215
+1204 Hillwood Blvd, Nashville TN 37205
+4618 Harding Pl, Nashville TN 37205
+
+# ── Kansas City MO/KS ─────────────────────────────────────────────────────────
+6204 Brookside Blvd, Kansas City MO 64113
+3421 W 68th Terrace, Prairie Village KS 66208
+8205 Walnut St, Kansas City MO 64114
+2618 W 76th St, Prairie Village KS 66208
+5204 Sunset Dr, Mission Hills KS 66208
+1821 W 55th St, Kansas City MO 64113
+4512 Ward Pkwy, Kansas City MO 64111
+7601 Roe Ave, Prairie Village KS 66208
+3205 W 86th Terrace, Leawood KS 66206
+9401 Lee Blvd, Leawood KS 66206
+2204 W 91st St, Overland Park KS 66212
+6821 Tomahawk Rd, Mission Hills KS 66208
+1205 W 71st St, Kansas City MO 64114
+4312 Chadwick Dr, Prairie Village KS 66208
+8204 Delmar St, Overland Park KS 66207
+3021 W 104th Terrace, Overland Park KS 66212
+5421 Oxford Dr, Leawood KS 66211
+1821 W 118th Terrace, Overland Park KS 66213
+6204 Beverly Dr, Fairway KS 66205
+2904 W 62nd St, Prairie Village KS 66208
+
+# ── St. Louis MO ──────────────────────────────────────────────────────────────
+7321 Forsythe Blvd, Clayton MO 63105
+4205 Linden Ave, St. Louis MO 63108
+2618 Wydown Blvd, Clayton MO 63105
+5421 Lindell Blvd, St. Louis MO 63108
+1205 Bellerive Blvd, St. Louis MO 63111
+3821 Westminster Pl, St. Louis MO 63108
+8204 Kingsbury Blvd, University City MO 63130
+2204 Warwick Blvd, St. Louis MO 63122
+6312 Cornell Ave, University City MO 63130
+4021 Hortense Pl, St. Louis MO 63109
+9201 Ladue Rd, Ladue MO 63124
+1821 McKnight Rd, St. Louis MO 63124
+5204 Pershing Ave, St. Louis MO 63108
+3421 Portland Pl, St. Louis MO 63108
+7601 Conway Rd, Ladue MO 63124
+2904 Oak Knoll Dr, Webster Groves MO 63119
+6518 Forsyth Blvd, Clayton MO 63105
+4312 Skinker Blvd, St. Louis MO 63108
+8205 Hiawatha Dr, Ladue MO 63124
+1604 Big Bend Rd, Webster Groves MO 63119
+
+# ── Indianapolis IN ───────────────────────────────────────────────────────────
+6204 N Pennsylvania St, Indianapolis IN 46220
+4021 N Meridian St, Indianapolis IN 46208
+8205 Sunset Ln, Indianapolis IN 46260
+2618 W 71st St, Indianapolis IN 46278
+5421 Spring Mill Rd, Indianapolis IN 46260
+1205 Holliday Dr, Indianapolis IN 46208
+3821 N Delaware St, Indianapolis IN 46205
+9201 Creekside Dr, Zionsville IN 46077
+2204 E 62nd St, Indianapolis IN 46220
+6312 Spring Mill Rd, Carmel IN 46033
+4512 Westlane Rd, Indianapolis IN 46268
+7601 Oaklandon Rd, Lawrence IN 46236
+3205 Guilford Ave, Indianapolis IN 46205
+8204 Springmill Rd, Indianapolis IN 46260
+1821 E Washington Blvd, Fort Wayne IN 46802
+5204 Shadyside Dr, Indianapolis IN 46208
+4021 Kessler Blvd N Dr, Indianapolis IN 46228
+2904 W 86th St, Indianapolis IN 46268
+6821 Haverstick Rd, Indianapolis IN 46240
+1604 N Emerson Ave, Indianapolis IN 46219
+
+# ── Cincinnati OH ─────────────────────────────────────────────────────────────
+4205 Observatory Ave, Cincinnati OH 45208
+2618 Erie Ave, Cincinnati OH 45208
+7301 Grandin Rd, Cincinnati OH 45208
+3421 Principio Ave, Cincinnati OH 45226
+8205 Kenridge Dr, Madeira OH 45243
+1205 Elbrook Dr, Cincinnati OH 45230
+5421 Bramble Ave, Cincinnati OH 45217
+6312 Montgomery Rd, Cincinnati OH 45242
+2904 Paxton Ave, Cincinnati OH 45208
+9201 Camargo Rd, Cincinnati OH 45243
+4512 Cleinview Ave, Cincinnati OH 45205
+3021 Glenway Ave, Cincinnati OH 45204
+7601 Given Rd, Cincinnati OH 45243
+1821 Michaux Ln, Cincinnati OH 45208
+6204 Wooster Pike, Cincinnati OH 45227
+4312 Madison Rd, Cincinnati OH 45209
+8204 Daly Rd, Cincinnati OH 45231
+2618 Zig Zag Rd, Cincinnati OH 45208
+5204 Marburg Ave, Cincinnati OH 45209
+1821 Carew Tower Pl, Cincinnati OH 45202
+
+# ── Louisville KY ─────────────────────────────────────────────────────────────
+4205 Longest Ave, Louisville KY 40206
+2618 Alta Vista Rd, Louisville KY 40205
+7301 Westover Ave, Louisville KY 40222
+3421 Edgewood Dr, Louisville KY 40204
+8205 Brownsboro Rd, Louisville KY 40241
+1205 Mockingbird Valley Rd, Louisville KY 40207
+5421 Maple Dr, Louisville KY 40207
+6312 River Rd, Louisville KY 40207
+2904 Indian Hills Rd, Louisville KY 40207
+9201 Westport Rd, Louisville KY 40241
+4512 Scenic Dr, Louisville KY 40202
+3021 Mockingbird Ln, Louisville KY 40207
+7601 Shelbyville Rd, Louisville KY 40222
+1821 Valley Way, Louisville KY 40207
+6204 Westover Blvd, Louisville KY 40222
+4312 Cannons Ln, Louisville KY 40207
+8204 Bonnycastle Ave, Louisville KY 40222
+2204 Dundee Rd, Louisville KY 40205
+5204 Taylorsville Rd, Louisville KY 40220
+1821 Upper River Rd, Louisville KY 40207
+
+# ── Detroit MI suburbs ────────────────────────────────────────────────────────
+4205 Devonshire Rd, Grosse Pointe MI 48236
+2618 Lakeland Ave, Bloomfield Hills MI 48302
+7301 Maple Rd, Bloomfield Township MI 48301
+3421 Kirkway Dr, Bloomfield Hills MI 48304
+8205 W Long Lake Rd, Bloomfield Township MI 48323
+1205 Cloverly Rd, Grosse Pointe MI 48236
+5421 Elkins Dr, Bloomfield Hills MI 48304
+6312 Lahser Rd, Bloomfield Hills MI 48302
+2904 Quarton Rd, Bloomfield Township MI 48301
+9201 Franklin Rd, Bloomfield Hills MI 48302
+4512 Lakeview Dr, Bloomfield Hills MI 48302
+3021 Sherbrooke Rd, Birmingham MI 48009
+7601 Woodward Ave, Birmingham MI 48009
+1821 Hazel Ave, Birmingham MI 48009
+6204 Adams Rd, Birmingham MI 48009
+4312 W Maple Rd, Birmingham MI 48009
+8204 Heron Ridge Dr, West Bloomfield MI 48323
+2618 Orchard Lake Rd, Keego Harbor MI 48320
+5204 Drake Rd, West Bloomfield MI 48322
+1821 Inkster Rd, West Bloomfield MI 48324
+
+# ── Pittsburgh PA ─────────────────────────────────────────────────────────────
+5204 Northumberland St, Pittsburgh PA 15217
+3421 Beechwood Blvd, Pittsburgh PA 15217
+8205 Wilkins Ave, Pittsburgh PA 15218
+2618 Shady Ave, Pittsburgh PA 15217
+6312 Fifth Ave, Pittsburgh PA 15232
+1205 Maple Ln, Fox Chapel PA 15238
+4512 Fox Chapel Rd, Fox Chapel PA 15238
+7601 Squaw Valley Rd, Pittsburgh PA 15237
+3021 Squaw Run Rd, Pittsburgh PA 15238
+9201 Pennsylvania Ave, Wexford PA 15090
+4205 Warwick Rd, Pittsburgh PA 15241
+2904 Ridgewood Rd, Pittsburgh PA 15235
+6821 Murray Ave, Pittsburgh PA 15217
+1821 Swallow Hill Rd, Pittsburgh PA 15220
+5421 Solway St, Pittsburgh PA 15217
+3618 Beverly Rd, Pittsburgh PA 15216
+8204 Brownsville Rd, Pittsburgh PA 15236
+1604 Washington Rd, Pittsburgh PA 15228
+4312 Pioneer Ave, Pittsburgh PA 15226
+7301 Braddock Rd, Pittsburgh PA 15218
+
+# ── Philadelphia PA suburbs ───────────────────────────────────────────────────
+6204 Wissahickon Ave, Philadelphia PA 19144
+4021 Haverford Ave, Philadelphia PA 19104
+8205 Germantown Ave, Philadelphia PA 19118
+2618 Seminole Ave, Philadelphia PA 19118
+5421 Midvale Ave, Philadelphia PA 19129
+1205 Glengarry Dr, Newtown Square PA 19073
+3821 Darby Rd, Haverford PA 19041
+9201 Montgomery Ave, Wyndmoor PA 19038
+2204 Morris Ave, Ardmore PA 19003
+6312 Mount Pleasant Rd, Villanova PA 19085
+4512 Haverford Rd, Ardmore PA 19003
+3021 Old Gulph Rd, Wayne PA 19087
+7601 Valley Forge Rd, Wayne PA 19087
+1821 Waterloo Rd, Devon PA 19333
+6204 Ithan Ave, Rosemont PA 19010
+4312 Millman Rd, Wayne PA 19087
+8204 Old Eagle School Rd, Wayne PA 19087
+2618 Tory Hill Rd, Wayne PA 19087
+5204 Strafford Ave, Wayne PA 19087
+1821 Chamounix Dr, Philadelphia PA 19131
+
+# ── Boston MA suburbs ─────────────────────────────────────────────────────────
+4205 Belmont St, Belmont MA 02478
+2618 Concord Ave, Cambridge MA 02138
+7301 Payson Rd, Belmont MA 02478
+3421 Pleasant St, Watertown MA 02472
+8205 Fresh Pond Pkwy, Cambridge MA 02138
+1205 Brattle St, Cambridge MA 02138
+5421 Waltham St, Lexington MA 02421
+6312 Grove St, Wellesley MA 02482
+2904 Linden St, Wellesley MA 02482
+9201 Washington St, Wellesley MA 02481
+4512 Worcester St, Wellesley MA 02481
+3021 Highland Ave, Needham MA 02494
+7601 Great Plain Ave, Needham MA 02492
+1821 Oak St, Needham MA 02492
+6204 Center St, Dedham MA 02026
+4312 High St, Dedham MA 02026
+8204 Charles River St, Needham MA 02494
+2618 Webster St, Needham MA 02494
+5204 Elm St, Westwood MA 02090
+1821 Dover Rd, Westwood MA 02090
+
+# ── Hartford CT suburbs ───────────────────────────────────────────────────────
+6204 Farmington Ave, West Hartford CT 06107
+4021 Mountain Rd, West Hartford CT 06117
+8205 Albany Ave, West Hartford CT 06117
+2618 Trout Brook Dr, West Hartford CT 06119
+5421 Asylum Ave, West Hartford CT 06105
+1205 Fern St, West Hartford CT 06107
+3821 Prospect Ave, Hartford CT 06105
+9201 Country Club Rd, Avon CT 06001
+2204 River Rd, Avon CT 06001
+6312 Lovely St, Avon CT 06001
+4512 Pomperaug Ridge Rd, Woodbury CT 06798
+3021 Main St S, Woodbury CT 06798
+7601 Washington Rd, Woodbury CT 06798
+1821 Quassuk Rd, Woodbury CT 06798
+6204 Good Hill Rd, Woodbury CT 06798
+
+# ── Hartford CT suburbs continued ────────────────────────────────────────────
+4312 New Haven Ave, Milford CT 06460
+8204 Edgefield Rd, Orange CT 06477
+2618 Derby Ave, Woodbridge CT 06525
+5204 Miller Rd, Woodbridge CT 06525
+1821 Ansonia Rd, Woodbridge CT 06525
+
+# ── Richmond VA ───────────────────────────────────────────────────────────────
+4205 Cary St Rd, Richmond VA 23226
+2618 Monument Ave, Richmond VA 23220
+7301 Patterson Ave, Richmond VA 23229
+3421 Gloucester Rd, Richmond VA 23227
+8205 River Rd, Richmond VA 23229
+1205 Huguenot Rd, Richmond VA 23235
+5421 Forest Hill Ave, Richmond VA 23225
+6312 Westover Hills Blvd, Richmond VA 23225
+2904 Three Chopt Rd, Richmond VA 23229
+9201 Henrico Ave, Richmond VA 23229
+4512 Monument Ave, Richmond VA 23226
+3021 Pump Rd, Richmond VA 23233
+7601 Robious Rd, Midlothian VA 23113
+1821 Tuckahoe Creek Pkwy, Richmond VA 23238
+6204 Ridgefield Pkwy, Richmond VA 23229
+4312 Parham Rd, Richmond VA 23229
+8204 Staples Mill Rd, Richmond VA 23228
+2618 W Broad St, Richmond VA 23220
+5204 Quioccasin Rd, Richmond VA 23229
+1821 River Bluff Rd, Richmond VA 23235
+
+# ── Charlotte NC ──────────────────────────────────────────────────────────────
+6204 Colony Rd, Charlotte NC 28211
+4021 Providence Rd, Charlotte NC 28211
+8205 Barclay Downs Dr, Charlotte NC 28209
+2618 Sardis Rd N, Charlotte NC 28270
+5421 Foxcroft Rd, Charlotte NC 28211
+1205 Queens Rd, Charlotte NC 28207
+3821 Rea Rd, Charlotte NC 28226
+9201 Sharon Rd, Charlotte NC 28210
+2204 Randolph Rd, Charlotte NC 28207
+6312 Selwyn Ave, Charlotte NC 28209
+4512 Waverly Dr, Charlotte NC 28211
+3021 Billingsley Rd, Charlotte NC 28211
+7601 Glynmoor Lakes Dr, Charlotte NC 28269
+1821 Pineville Matthews Rd, Charlotte NC 28226
+6204 Wendover Rd, Charlotte NC 28211
+4312 Fairview Rd, Charlotte NC 28210
+8204 Carmel Rd, Charlotte NC 28226
+2618 Sharon Amity Rd, Charlotte NC 28211
+5204 Piper Glen Dr, Charlotte NC 28277
+1821 Governors Village Dr, Charlotte NC 28209
+
+# ── Raleigh NC / Research Triangle ───────────────────────────────────────────
+4205 Oberlin Rd, Raleigh NC 27605
+2618 Blue Ridge Rd, Raleigh NC 27612
+7301 Creedmoor Rd, Raleigh NC 27613
+3421 Lake Boone Trail, Raleigh NC 27607
+8205 Falls of Neuse Rd, Raleigh NC 27615
+1205 Midpines Rd, Cary NC 27511
+5421 Kildaire Farm Rd, Cary NC 27518
+6312 High House Rd, Cary NC 27519
+2904 Davis Dr, Cary NC 27518
+9201 Morrisville Pkwy, Morrisville NC 27560
+4512 Apex Peakway, Apex NC 27502
+3021 New Hill Rd, Apex NC 27539
+7601 Leesville Rd, Raleigh NC 27613
+1821 Millbrook Rd, Raleigh NC 27609
+6204 Old Wake Forest Rd, Raleigh NC 27609
+4312 Duraleigh Rd, Raleigh NC 27612
+8204 Harps Mill Rd, Raleigh NC 27615
+2618 Drewry Hills Ct, Raleigh NC 27609
+5204 Anderson Dr, Raleigh NC 27609
+1821 Medway Dr, Raleigh NC 27607
+
+# ── Birmingham AL ─────────────────────────────────────────────────────────────
+4205 Cahaba Rd, Mountain Brook AL 35253
+2618 Cherokee Rd, Mountain Brook AL 35216
+7301 Montevallo Rd, Mountain Brook AL 35213
+3421 Overbrook Rd, Mountain Brook AL 35213
+8205 Club Dr, Mountain Brook AL 35213
+1205 Canterbury Rd, Mountain Brook AL 35213
+5421 Southside Dr, Birmingham AL 35205
+6312 Clairmont Ave, Birmingham AL 35222
+2904 Altamont Rd, Birmingham AL 35222
+9201 Shades Crest Rd, Hoover AL 35226
+4512 Dunnavant Valley Rd, Vestavia Hills AL 35242
+3021 Montgomery Hwy, Vestavia Hills AL 35216
+7601 Columbiana Rd, Hoover AL 35216
+1821 Old Columbiana Rd, Hoover AL 35226
+6204 Valleydale Rd, Hoover AL 35244
+4312 Lorna Rd, Hoover AL 35216
+8204 Tyler Rd, Vestavia Hills AL 35216
+2618 Kentucky Ave, Birmingham AL 35205
+5204 Oxmoor Rd, Homewood AL 35209
+1821 18th Ave S, Homewood AL 35209
+
+# ── Memphis TN ────────────────────────────────────────────────────────────────
+4205 Galloway Ave, Memphis TN 38111
+2618 Walnut Grove Rd, Memphis TN 38117
+7301 Quince Rd, Memphis TN 38119
+3421 Southern Ave, Memphis TN 38104
+8205 Goodlett Farms Pkwy, Cordova TN 38018
+1205 New Byhalia Rd, Collierville TN 38017
+5421 Poplar Ave, Memphis TN 38119
+6312 Shady Grove Rd, Memphis TN 38120
+2904 Neshoba Rd, Memphis TN 38119
+9201 Macon Rd, Memphis TN 38134
+4512 Central Ave, Memphis TN 38104
+3021 Mt Moriah Rd, Memphis TN 38115
+7601 Winchester Rd, Memphis TN 38125
+1821 Old Germantown Rd, Germantown TN 38138
+6204 Germantown Pkwy, Germantown TN 38138
+4312 Forest Hill Irene Rd, Germantown TN 38139
+8204 Exeter Rd, Germantown TN 38138
+2618 Poplar Pike, Germantown TN 38138
+5204 Neshoba Rd, Germantown TN 38138
+1821 Countryside Dr, Germantown TN 38139
+
+# ── Oklahoma City OK ──────────────────────────────────────────────────────────
+4205 NW 63rd St, Oklahoma City OK 73116
+2618 NW Grand Blvd, Oklahoma City OK 73118
+7301 N Shartel Ave, Oklahoma City OK 73118
+3421 NW 36th St, Oklahoma City OK 73112
+8205 S Penn Ave, Oklahoma City OK 73159
+1205 NW 188th St, Edmond OK 73012
+5421 Waterford Dr, Oklahoma City OK 73118
+6312 N Robinson Ave, Edmond OK 73034
+2904 Quail Creek Blvd, Oklahoma City OK 73120
+9201 Lake Hefner Pkwy, Oklahoma City OK 73120
+4512 NW 150th St, Oklahoma City OK 73013
+3021 W Covell Rd, Edmond OK 73034
+7601 SE 44th St, Oklahoma City OK 73135
+1821 N Post Rd, Oklahoma City OK 73141
+6204 E Wilshire Blvd, Oklahoma City OK 73116
+4312 Brixton Rd, Oklahoma City OK 73120
+8204 NW 122nd St, Oklahoma City OK 73142
+2618 NW 138th St, Oklahoma City OK 73013
+5204 Classen Blvd, Oklahoma City OK 73118
+1821 N Meridian Ave, Oklahoma City OK 73107
+
+# ── Tulsa OK ─────────────────────────────────────────────────────────────────
+4205 S Utica Ave, Tulsa OK 74105
+2618 E 32nd St, Tulsa OK 74135
+7301 S Harvard Ave, Tulsa OK 74137
+3421 S Zunis Ave, Tulsa OK 74105
+8205 E 51st St, Tulsa OK 74135
+1205 S Evanston Ave, Tulsa OK 74104
+5421 E 21st St, Tulsa OK 74114
+6312 S Delaware Ave, Tulsa OK 74105
+2904 E 36th Pl, Tulsa OK 74135
+9201 S Lewis Ave, Tulsa OK 74137
+4512 E 57th Pl, Tulsa OK 74135
+3021 S Columbia Ave, Tulsa OK 74114
+7601 S Rockford Ave, Tulsa OK 74105
+1821 E 49th Pl, Tulsa OK 74105
+6204 S Cincinnati Ave, Tulsa OK 74105
+
+# ── San Antonio TX ────────────────────────────────────────────────────────────
+4205 Stonewall Dr, San Antonio TX 78209
+2618 Ogden Ln, San Antonio TX 78209
+7301 Cambridge Ave, San Antonio TX 78209
+3421 Argyle Ave, San Antonio TX 78209
+8205 Funston Pl, San Antonio TX 78209
+1205 N New Braunfels Ave, San Antonio TX 78209
+5421 Calumet Ave, San Antonio TX 78209
+6312 Shooks Run, San Antonio TX 78212
+2904 Gramercy Pl, San Antonio TX 78209
+9201 Old Corpus Christi Rd, San Antonio TX 78223
+4512 Nacogdoches Rd, San Antonio TX 78209
+3021 Burr Rd, San Antonio TX 78209
+7601 Broadway, San Antonio TX 78209
+1821 Harry Wurzbach Rd, San Antonio TX 78209
+6204 Tuxedo Ave, San Antonio TX 78209
+4312 W Kings Hwy, San Antonio TX 78212
+8204 Laurelhurst Dr, San Antonio TX 78209
+2618 Sunset Rd, San Antonio TX 78209
+5204 Elm Creek Dr, San Antonio TX 78228
+1821 Woodlawn Ave, San Antonio TX 78228
+
+# ── New Orleans LA ────────────────────────────────────────────────────────────
+4205 Prytania St, New Orleans LA 70115
+2618 St Charles Ave, New Orleans LA 70115
+7301 Magazine St, New Orleans LA 70115
+3421 Camp St, New Orleans LA 70115
+8205 Napoleon Ave, New Orleans LA 70115
+1205 Coliseum St, New Orleans LA 70115
+5421 Philip St, New Orleans LA 70113
+6312 Exposition Blvd, New Orleans LA 70118
+2904 Audubon St, New Orleans LA 70118
+9201 Freret St, New Orleans LA 70118
+4512 Jefferson Ave, New Orleans LA 70115
+3021 Plum St, New Orleans LA 70118
+7601 Maple St, New Orleans LA 70118
+1821 Dublin St, New Orleans LA 70118
+6204 Adams St, New Orleans LA 70118
+4312 Carrollton Ave, New Orleans LA 70118
+8204 Joliet St, New Orleans LA 70118
+2618 Hickory Ave, Harahan LA 70123
+5204 Beechgrove Blvd, Harahan LA 70123
+1821 Oak Ave, Harahan LA 70123
+
+# ── Sacramento CA ─────────────────────────────────────────────────────────────
+4205 H St, Sacramento CA 95816
+2618 Carlisle Dr, Sacramento CA 95864
+7301 Winding Way, Fair Oaks CA 95628
+3421 Greenback Ln, Fair Oaks CA 95628
+8205 Madison Ave, Fair Oaks CA 95628
+1205 Oak Ave, Folsom CA 95630
+5421 Iron Point Rd, Folsom CA 95630
+6312 Prairie City Rd, Folsom CA 95630
+2904 Blue Ravine Rd, Folsom CA 95630
+9201 Sunrise Blvd, Rancho Cordova CA 95742
+4512 Howe Ave, Sacramento CA 95825
+3021 Watt Ave, Sacramento CA 95821
+7601 Sunrise Blvd, Citrus Heights CA 95610
+1821 Auburn Blvd, Citrus Heights CA 95610
+6204 Antelope Rd, Antelope CA 95843
+4312 Date Ave, Sacramento CA 95819
+8204 J St, Sacramento CA 95819
+2618 Land Park Dr, Sacramento CA 95822
+5204 Freeport Blvd, Sacramento CA 95822
+1821 Maplewood Dr, Sacramento CA 95864
+
+# ── San Diego CA suburbs ──────────────────────────────────────────────────────
+4205 Laurel St, San Diego CA 92101
+2618 Randolph St, San Diego CA 92103
+7301 Mission Gorge Rd, San Diego CA 92120
+3421 Clairemont Dr, San Diego CA 92117
+8205 El Cajon Blvd, San Diego CA 92115
+1205 Sunset Cliffs Blvd, San Diego CA 92107
+5421 Soledad Mountain Rd, La Jolla CA 92037
+6312 Country Club Dr, La Jolla CA 92037
+2904 Prospect St, La Jolla CA 92037
+9201 Genessee Ave, San Diego CA 92037
+4512 Balboa Ave, San Diego CA 92117
+3021 Linda Vista Rd, San Diego CA 92111
+7601 University Ave, San Diego CA 92105
+1821 30th St, San Diego CA 92102
+6204 Florida St, San Diego CA 92116
+4312 Adams Ave, San Diego CA 92116
+8204 Mission Blvd, San Diego CA 92109
+2618 Law St, San Diego CA 92109
+5204 Narragansett Ave, San Diego CA 92107
+1821 Sunset Cliffs Blvd, San Diego CA 92107
+
+# ── San Francisco Bay Area ────────────────────────────────────────────────────
+4205 Vallejo St, San Francisco CA 94123
+2618 Pacific Ave, San Francisco CA 94115
+7301 Masonic Ave, San Francisco CA 94117
+3421 Spruce St, Berkeley CA 94705
+8205 Claremont Ave, Berkeley CA 94705
+1205 Grizzly Peak Blvd, Berkeley CA 94708
+5421 Marin Ave, Berkeley CA 94707
+6312 San Pablo Ave, El Cerrito CA 94530
+2904 Colby St, Berkeley CA 94707
+9201 Vicente Rd, Berkeley CA 94705
+4512 Leimert Blvd, Oakland CA 94602
+3021 Park Blvd, Oakland CA 94610
+7601 Grand Ave, Oakland CA 94610
+1821 Trestle Glen Rd, Oakland CA 94610
+6204 Alvarado Rd, Oakland CA 94705
+4312 Derby St, Berkeley CA 94705
+8204 Benvenue Ave, Berkeley CA 94705
+2618 Prince St, Berkeley CA 94705
+5204 Telegraph Ave, Oakland CA 94609
+1821 Tunnel Rd, Oakland CA 94611
+
+# ── Silicon Valley / South Bay ────────────────────────────────────────────────
+4205 Saratoga Ave, Saratoga CA 95070
+2618 Big Basin Way, Saratoga CA 95070
+7301 Cox Ave, Saratoga CA 95070
+3421 Quito Rd, Saratoga CA 95070
+8205 Fruitvale Ave, Saratoga CA 95070
+1205 Winchester Blvd, Los Gatos CA 95032
+5421 Los Gatos Blvd, Los Gatos CA 95032
+6312 Blossom Hill Rd, Los Gatos CA 95032
+2904 Sheldon Ave, San Jose CA 95125
+9201 Willow Glen Way, San Jose CA 95125
+4512 Bird Ave, San Jose CA 95125
+3021 Lincoln Ave, San Jose CA 95125
+7601 Hamilton Ave, Campbell CA 95008
+1821 Bascom Ave, Campbell CA 95008
+6204 E Campbell Ave, Campbell CA 95008
+4312 Budd Ave, Campbell CA 95008
+8204 Meridian Ave, San Jose CA 95124
+2618 Curtner Ave, San Jose CA 95125
+5204 Booksin Ave, San Jose CA 95125
+1821 Foxworthy Ave, San Jose CA 95118
+
+# ── Honolulu HI ───────────────────────────────────────────────────────────────
+4205 Kahala Ave, Honolulu HI 96816
+2618 Black Point Rd, Honolulu HI 96816
+7301 Portlock Rd, Honolulu HI 96825
+3421 Kealaolu Ave, Honolulu HI 96816
+8205 Diamond Head Rd, Honolulu HI 96816
+1205 Kalani Iki Pl, Honolulu HI 96821
+5421 Kamehameha Hwy, Kaneohe HI 96744
+6312 Kailua Rd, Kailua HI 96734
+2904 Mokulua Dr, Lanikai HI 96734
+9201 N Kalaheo Ave, Kailua HI 96734
+
+# ── Anchorage AK ──────────────────────────────────────────────────────────────
+4205 O'Malley Rd, Anchorage AK 99516
+2618 Huffman Rd, Anchorage AK 99516
+7301 Old Seward Hwy, Anchorage AK 99518
+3421 Rabbit Creek Rd, Anchorage AK 99516
+8205 Hillside Dr, Anchorage AK 99516
+1205 Basher Dr, Anchorage AK 99516
+5421 Elmore Rd, Anchorage AK 99507
+6312 E 68th Ave, Anchorage AK 99507
+2904 Fairview Loop Rd, Anchorage AK 99501
+9201 N Birchwood Loop Rd, Chugiak AK 99567

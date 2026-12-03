@@ -1,0 +1,57 @@
+name: Release gate
+
+# No production rollout unless every gate passes for this exact commit:
+# replay eval, outcome eval, calibration, security, latency budget, cost budget, regression.
+# scripts/release.sh deploys only a commit with a successful run of this workflow.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      change:
+        description: "What changed (prompt, model, agent, rag, tool, workflow, trade_profile, routing, code)"
+        required: false
+        default: "code"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-gate-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      EMBED_FUNCTION_SECRET: ${{ secrets.EMBED_FUNCTION_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -q -r backend/requirements.txt
+      - name: OS record rules match between Python and TypeScript
+        run: node --experimental-strip-types tests/os/records-vectors.mjs
+      - name: No table readable without a login
+        run: python scripts/security/public_tables.py
+      - name: No business can read another business's data
+        run: python scripts/security/cross_tenant.py
+      - name: Gate (tests, evals, replay, outcomes, calibration, security, latency, cost, regression)
+        run: python -m backend.app.intelligence.reliability.gate --record --change "${{ github.event.inputs.change || 'code' }}"
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        if: always()
+        with:
+          name: release-gate-${{ github.sha }}
+          path: release-gate.json
+          retention-days: 14

@@ -1,0 +1,7 @@
+# Full runtime + worker + test dependencies (the Vercel function uses api/requirements.txt).
+-r ../api/requirements.txt
+temporalio>=1.8
+numpy>=1.26
+pytest>=8
+pytest-asyncio>=0.24
+respx>=0.21

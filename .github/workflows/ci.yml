@@ -1,0 +1,56 @@
+name: CI
+
+# Review gate for every change pushed to main or opened as a pull request:
+# type-check, block critical vulnerabilities, and compile the Python functions.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Type-check
+        run: |
+          npx next typegen
+          npx tsc --noEmit -p .
+
+      - name: Security tests (route identity, signed OAuth state)
+        run: |
+          node tests/security/route-identity.mjs
+          node --experimental-strip-types tests/security/oauth-state.mjs
+
+      - name: OS record rules match the Python runtime (shared vectors)
+        run: node --experimental-strip-types tests/os/records-vectors.mjs
+
+      - name: Block critical vulnerabilities
+        run: npm audit --omit=dev --audit-level=critical
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python functions
+        run: python -m py_compile api/*.py
+
+      - name: Intelligence runtime tests
+        working-directory: backend
+        run: |
+          pip install -q -r requirements.txt
+          python -m pytest -q

@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: temporal-worker, namespace: creaive-chat}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: temporal-worker}}
+  template:
+    metadata: {labels: {app: temporal-worker}}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 10001}
+      containers:
+        - name: worker
+          image: ghcr.io/creaivelabs-test/creaive-chat:IMAGE_TAG
+          command: ["python", "-m", "creaive_chat.worker"]
+          envFrom: [{configMapRef: {name: chat-config}}, {secretRef: {name: chat-secrets}}]
+          resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {cpu: 500m, memory: 512Mi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: chat-worker, namespace: creaive-chat}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}           # a single monitoring loop
+  selector: {matchLabels: {app: chat-worker}}
+  template:
+    metadata: {labels: {app: chat-worker}}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 10001}
+      containers:
+        - name: worker
+          image: ghcr.io/creaivelabs-test/creaive-chat:IMAGE_TAG
+          command: ["python", "-m", "creaive_chat.monitor"]
+          envFrom: [{configMapRef: {name: chat-config}}, {secretRef: {name: chat-secrets}}]
+          resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {cpu: 250m, memory: 256Mi}}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: {name: evaluation-worker, namespace: creaive-chat}
+spec:
+  schedule: "30 8 * * *"
+  # Suspended: the replay calls Claude (paid). Run on demand:
+  #   kubectl -n creaive-chat create job --from=cronjob/evaluation-worker eval-$(date +%s)
+  suspend: true
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          securityContext: {runAsNonRoot: true, runAsUser: 10001}
+          containers:
+            - name: eval
+              image: ghcr.io/creaivelabs-test/creaive-chat:IMAGE_TAG
+              workingDir: /app/services/chat
+              command: ["python", "-m", "evals.run", "--record", "--out", "/tmp/last_run.json"]
+              envFrom: [{configMapRef: {name: chat-config}}, {secretRef: {name: chat-secrets}}]

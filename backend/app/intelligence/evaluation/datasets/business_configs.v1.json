@@ -1,0 +1,456 @@
+{
+ "dataset_id": "business_configs",
+ "version": 1,
+ "eval_class": "ConfigurationEval",
+ "synthetic": true,
+ "description": "Labeled synthetic business descriptions with expected modules, fields, vocabulary and unknowns. Not production ground truth.",
+ "cases": [
+  {
+   "key": "blue_pools",
+   "input": {
+    "business_name": "Blue Pools",
+    "trade": "pool service",
+    "description": "Weekly pool cleaning and repairs in Austin with 3 technicians. We test pH and chlorine at every visit and send the readings to customers.",
+    "hours": null
+   },
+   "expected": {
+    "host": "landscaping",
+    "modules": [
+     "calls",
+     "customers",
+     "jobs",
+     "field_tools",
+     "staff",
+     "timecards"
+    ],
+    "optional": [
+     "estimates",
+     "invoices",
+     "photos",
+     "sms",
+     "analytics",
+     "expenses"
+    ],
+    "forbidden": [
+     "menu",
+     "tables",
+     "orders",
+     "clinical_records"
+    ],
+    "fields": [
+     "ph",
+     "chlorine"
+    ],
+    "unknowns": [
+     "hours",
+     "service_radius"
+    ],
+    "vocabulary": {}
+   }
+  },
+  {
+   "key": "cool_air_hvac",
+   "input": {
+    "business_name": "Cool Air Hvac",
+    "trade": "hvac",
+    "description": "Residential HVAC repair and seasonal maintenance plans. Dispatch 5 techs, quote jobs before work, invoice after.",
+    "hours": null
+   },
+   "expected": {
+    "host": "contractor",
+    "modules": [
+     "calls",
+     "customers",
+     "jobs",
+     "estimates",
+     "invoices",
+     "staff",
+     "timecards"
+    ],
+    "optional": [
+     "expenses",
+     "sms",
+     "analytics",
+     "retention"
+    ],
+    "forbidden": [
+     "menu",
+     "tables",
+     "orders",
+     "clinical_records"
+    ],
+    "fields": [],
+    "unknowns": [],
+    "vocabulary": {}
+   }
+  },
+  {
+   "key": "rapid_rooter",
+   "input": {
+    "business_name": "Rapid Rooter",
+    "trade": "plumbing",
+    "description": "Emergency plumbing 24/7, drain cleaning and water heater installs. Two vans.",
+    "hours": null
+   },
+   "expected": {
+    "host": "contractor",
+    "modules": [
+     "calls",
+     "customers",
+     "jobs",
+     "estimates",
+     "invoices"
+    ],
+    "optional": [
+     "staff",
+     "timecards",
+     "sms",
+     "analytics"
+    ],
+    "forbidden": [
+     "menu",
+     "tables",
+     "orders"
+    ],
+    "fields": [],
+    "unknowns": [
+     "license"
+    ],
+    "vocabulary": {}
+   }
+  },
+  {
+   "key": "happy_paws_walks",
+   "input": {
+    "business_name": "Happy Paws Walks",
+    "trade": "dog walking",
+    "description": "Dog walking and pet taxi. Clients book weekly recurring walks; walkers send a photo after each walk. We keep each dog's name, breed and door code.",
+    "hours": null
+   },
+   "expected": {
+    "host": "grooming",
+    "modules": [
+     "calls",
+     "customers",
+     "bookings",
+     "photos",
+     "staff"
+    ],
+    "optional": [
+     "timecards",
+     "sms",
+     "reviews",
+     "loyalty"
+    ],
+    "forbidden": [
+     "menu",
+     "tables",
+     "orders",
+     "estimates",
+     "clinical_records"
+    ],
+    "fields": [
+     "dog_name",
+     "breed",
+     "door_code"
+    ],
+    "unknowns": [],
+    "vocabulary": {
+     "booking": "walk"
+    }
+   }
+  },
+  {
+   "key": "marios_kitchen",
+   "input": {
+    "business_name": "Marios Kitchen",
+    "trade": "restaurant",
+    "description": "Family Italian restaurant with dine-in, takeout and delivery. We take reservations and have QR table ordering.",
+    "hours": null
+   },
+   "expected": {
+    "host": "restaurant",
+    "modules": [
+     "calls",
+     "customers",
+     "orders",
+     "menu",
+     "bookings",
+     "tables"
+    ],
+    "optional": [
+     "reviews",
+     "loyalty",
+     "inventory",
+     "staff",
+     "timecards",
+     "prep",
+     "sms",
+     "marketing"
+    ],
+    "forbidden": [
+     "jobs",
+     "estimates",
+     "clinical_records",
+     "field_tools"
+    ],
+    "fields": [],
+    "unknowns": [],
+    "vocabulary": {}
+   }
+  },
+  {
+   "key": "glow_salon",
+   "input": {
+    "business_name": "Glow Salon",
+    "trade": "salon",
+    "description": "Hair and nail salon with 6 stylists, appointments booked by phone, products sold at the front desk.",
+    "hours": null
+   },
+   "expected": {
+    "host": "spa",
+    "modules": [
+     "calls",
+     "customers",
+     "bookings",
+     "services",
+     "staff"
+    ],
+    "optional": [
+     "inventory",
+     "reviews",
+     "loyalty",
+     "timecards",
+     "sms"
+    ],
+    "forbidden": [
+     "menu",
+     "tables",
+     "orders",
+     "jobs",
+     "clinical_records"
+    ],
+    "fields": [],
+    "unknowns": [],
+    "vocabulary": {}
+   }
+  },
+  {
+   "key": "green_acres_lawn",
+   "input": {
+    "business_name": "Green Acres Lawn",
+    "trade": "lawn service",
+    "description": "Weekly mowing routes, seasonal cleanups and quotes for landscaping projects. Crew of 8.",
+    "hours": null
+   },
+   "expected": {
+    "host": "landscaping",
+    "modules": [
+     "calls",
+     "customers",
+     "jobs",
+     "estimates",
+     "staff",
+     "timecards"
+    ],
+    "optional": [
+     "invoices",
+     "photos",
+     "field_tools",
+     "sms",
+     "expenses"
+    ],
+    "forbidden": [
+     "menu",
+     "tables",
+     "orders",
+     "clinical_records"
+    ],
+    "fields": [],
+    "unknowns": [],
+    "vocabulary": {}
+   }
+  },
+  {
+   "key": "bright_clean",
+   "input": {
+    "business_name": "Bright Clean",
+    "trade": "home cleaning",
+    "description": "Recurring home cleaning every week or two, move-out cleans quoted by square feet. 4 cleaners.",
+    "hours": null
+   },
+   "expected": {
+    "host": "landscaping",
+    "modules": [
+     "calls",
+     "customers",
+     "jobs",
+     "estimates",
+     "staff"
+    ],
+    "optional": [
+     "timecards",
+     "photos",
+     "invoices",
+     "sms",
+     "reviews"
+    ],
+    "forbidden": [
+     "menu",
+     "tables",
+     "orders",
+     "clinical_records"
+    ],
+    "fields": [
+     "sq_ft"
+    ],
+    "unknowns": [],
+    "vocabulary": {
+     "job": "clean"
+    }
+   }
+  },
+  {
+   "key": "vics_auto",
+   "input": {
+    "business_name": "Vics Auto",
+    "trade": "auto service",
+    "description": "Auto repair shop: diagnostics, brakes, oil changes. Estimates approved by customers before work.",
+    "hours": null
+   },
+   "expected": {
+    "host": "contractor",
+    "modules": [
+     "calls",
+     "customers",
+     "jobs",
+     "estimates",
+     "invoices"
+    ],
+    "optional": [
+     "staff",
+     "timecards",
+     "sms",
+     "retention"
+    ],
+    "forbidden": [
+     "menu",
+     "tables",
+     "orders",
+     "clinical_records"
+    ],
+    "fields": [],
+    "unknowns": [],
+    "vocabulary": {}
+   }
+  },
+  {
+   "key": "lakeview_dental",
+   "input": {
+    "business_name": "Lakeview Dental",
+    "trade": "dental",
+    "description": "Family dental practice, cleanings and fillings, patients book 6-month recalls. Insurance billing.",
+    "hours": null
+   },
+   "expected": {
+    "host": "clinic",
+    "modules": [
+     "calls",
+     "customers",
+     "bookings",
+     "invoices"
+    ],
+    "optional": [
+     "staff",
+     "timecards",
+     "reviews",
+     "sms",
+     "retention",
+     "clinical_records"
+    ],
+    "forbidden": [
+     "menu",
+     "tables",
+     "orders",
+     "jobs",
+     "field_tools"
+    ],
+    "fields": [],
+    "unknowns": [
+     "insurance_providers"
+    ],
+    "vocabulary": {}
+   }
+  },
+  {
+   "key": "stillwater_spa",
+   "input": {
+    "business_name": "Stillwater Spa",
+    "trade": "spa",
+    "description": "Massage and facials, memberships with monthly credits, gift cards.",
+    "hours": null
+   },
+   "expected": {
+    "host": "spa",
+    "modules": [
+     "calls",
+     "customers",
+     "bookings",
+     "services"
+    ],
+    "optional": [
+     "staff",
+     "loyalty",
+     "retention",
+     "reviews",
+     "inventory",
+     "sms"
+    ],
+    "forbidden": [
+     "menu",
+     "tables",
+     "orders",
+     "jobs",
+     "clinical_records"
+    ],
+    "fields": [],
+    "unknowns": [],
+    "vocabulary": {}
+   }
+  },
+  {
+   "key": "ridgeline_builders",
+   "input": {
+    "business_name": "Ridgeline Builders",
+    "trade": "contractor",
+    "description": "Kitchen and bath remodels, estimates, change orders and progress photos.",
+    "hours": null
+   },
+   "expected": {
+    "host": "contractor",
+    "modules": [
+     "calls",
+     "customers",
+     "jobs",
+     "estimates",
+     "invoices"
+    ],
+    "optional": [
+     "staff",
+     "timecards",
+     "expenses",
+     "sms"
+    ],
+    "forbidden": [
+     "menu",
+     "tables",
+     "orders",
+     "clinical_records"
+    ],
+    "fields": [],
+    "unknowns": [],
+    "vocabulary": {}
+   }
+  }
+ ]
+}

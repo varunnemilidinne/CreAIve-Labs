@@ -1,0 +1,9 @@
+# gitleaks: default rules, plus one exception. Supabase publishable keys (sb_publishable_...) are
+# public by design (shipped in the website/app; row-level security protects the data).
+# Secret keys (sb_secret_...) and legacy service-role JWTs are still reported.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Supabase publishable keys are public"
+regexes = ['''sb_publishable_[A-Za-z0-9_-]{20,}''']

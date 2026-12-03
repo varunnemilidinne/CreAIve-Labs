@@ -1,0 +1,183 @@
+{
+ "dataset_id": "claim_confidence",
+ "version": 1,
+ "eval_class": "ClaimEval",
+ "synthetic": true,
+ "description": "Labeled synthetic evidence sets with the claim status the confidence engine must produce.",
+ "cases": [
+  {
+   "key": "owner_hours",
+   "input": {
+    "scope": "BUSINESS",
+    "policy": "volatile",
+    "evidence": [
+     [
+      "OWNER",
+      1.0,
+      0,
+      "owner"
+     ]
+    ]
+   },
+   "expected": {
+    "status": "OWNER_CONFIRMED"
+   }
+  },
+  {
+   "key": "site_hours",
+   "input": {
+    "scope": "BUSINESS",
+    "policy": "volatile",
+    "evidence": [
+     [
+      "OFFICIAL_BUSINESS",
+      1.0,
+      0,
+      "biz.com"
+     ]
+    ]
+   },
+   "expected": {
+    "status": "VERIFIED"
+   }
+  },
+  {
+   "key": "stale_site_hours",
+   "input": {
+    "scope": "BUSINESS",
+    "policy": "volatile",
+    "evidence": [
+     [
+      "OFFICIAL_BUSINESS",
+      1.0,
+      120,
+      "biz.com"
+     ]
+    ]
+   },
+   "expected": {
+    "status": "UNKNOWN"
+   }
+  },
+  {
+   "key": "competitor_says",
+   "input": {
+    "scope": "BUSINESS",
+    "policy": "long",
+    "evidence": [
+     [
+      "COMPETITOR",
+      1.0,
+      0,
+      "rival.com"
+     ]
+    ]
+   },
+   "expected": {
+    "status": "UNKNOWN"
+   }
+  },
+  {
+   "key": "gov_license",
+   "input": {
+    "scope": "REGULATION",
+    "policy": "periodic",
+    "evidence": [
+     [
+      "GOVERNMENT",
+      1.0,
+      10,
+      "tx.gov"
+     ]
+    ]
+   },
+   "expected": {
+    "status": "VERIFIED"
+   }
+  },
+  {
+   "key": "blog_license",
+   "input": {
+    "scope": "REGULATION",
+    "policy": "periodic",
+    "evidence": [
+     [
+      "BLOG",
+      1.0,
+      10,
+      "blog.com"
+     ]
+    ]
+   },
+   "expected": {
+    "status": "UNKNOWN"
+   }
+  },
+  {
+   "key": "trade_single",
+   "input": {
+    "scope": "TRADE",
+    "policy": "long",
+    "evidence": [
+     [
+      "TRADE_ASSOCIATION",
+      1.0,
+      0,
+      "phta.org"
+     ]
+    ]
+   },
+   "expected": {
+    "status": "INFERRED"
+   }
+  },
+  {
+   "key": "trade_two",
+   "input": {
+    "scope": "TRADE",
+    "policy": "long",
+    "evidence": [
+     [
+      "TRADE_ASSOCIATION",
+      1.0,
+      0,
+      "phta.org"
+     ],
+     [
+      "COMPETITOR",
+      0.9,
+      0,
+      "skimmer.app"
+     ]
+    ]
+   },
+   "expected": {
+    "status": "VERIFIED"
+   }
+  },
+  {
+   "key": "trade_same_domain",
+   "input": {
+    "scope": "TRADE",
+    "policy": "long",
+    "evidence": [
+     [
+      "BLOG",
+      1.0,
+      0,
+      "a.com"
+     ],
+     [
+      "BLOG",
+      1.0,
+      0,
+      "a.com"
+     ]
+    ]
+   },
+   "expected": {
+    "status": "UNKNOWN"
+   }
+  }
+ ]
+}

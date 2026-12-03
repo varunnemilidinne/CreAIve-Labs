@@ -1,0 +1,606 @@
+{
+ "schema_version": "os.1",
+ "trade": "pool_service",
+ "trade_label": "Pool service",
+ "brand": {
+  "name": "Blue Pools Austin",
+  "accent": "#06b6d4",
+  "icon": "droplet",
+  "tagline": "Weekly pool care and repairs in Austin"
+ },
+ "terms": {
+  "customer": "Pool owner",
+  "customers": "Pool owners",
+  "staff_member": "Technician",
+  "staff": "Technicians"
+ },
+ "entities": [
+  {
+   "id": "pool_owner",
+   "label": "Pool owner",
+   "plural": "Pool owners",
+   "role": "customer",
+   "icon": "user",
+   "title_field": "name",
+   "fields": [
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "phone",
+     "label": "Phone",
+     "type": "phone",
+     "required": true
+    },
+    {
+     "key": "email",
+     "label": "Email",
+     "type": "email"
+    },
+    {
+     "key": "address",
+     "label": "Service address",
+     "type": "address",
+     "required": true
+    },
+    {
+     "key": "gate_code",
+     "label": "Gate code",
+     "type": "text",
+     "in_list": false
+    },
+    {
+     "key": "notes",
+     "label": "Notes",
+     "type": "long_text",
+     "in_list": false
+    }
+   ]
+  },
+  {
+   "id": "pool",
+   "label": "Pool",
+   "plural": "Pools",
+   "role": "asset",
+   "icon": "droplet",
+   "title_field": "nickname",
+   "customer_field": "owner",
+   "fields": [
+    {
+     "key": "nickname",
+     "label": "Pool",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "owner",
+     "label": "Pool owner",
+     "type": "reference",
+     "ref_entity": "pool_owner",
+     "required": true
+    },
+    {
+     "key": "gallons",
+     "label": "Gallons",
+     "type": "number",
+     "unit": "gal"
+    },
+    {
+     "key": "surface",
+     "label": "Surface",
+     "type": "choice",
+     "choices": [
+      "Plaster",
+      "Pebble",
+      "Vinyl",
+      "Fiberglass"
+     ]
+    },
+    {
+     "key": "sanitizer",
+     "label": "Sanitizer",
+     "type": "choice",
+     "choices": [
+      "Chlorine",
+      "Salt",
+      "Mineral"
+     ]
+    },
+    {
+     "key": "equipment",
+     "label": "Pump and filter",
+     "type": "long_text",
+     "in_list": false
+    }
+   ]
+  },
+  {
+   "id": "route",
+   "label": "Route",
+   "plural": "Routes",
+   "role": "other",
+   "icon": "route",
+   "title_field": "name",
+   "fields": [
+    {
+     "key": "name",
+     "label": "Route",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "day",
+     "label": "Day",
+     "type": "choice",
+     "choices": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+     ],
+     "required": true
+    },
+    {
+     "key": "technician",
+     "label": "Technician",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "id": "visit",
+   "label": "Visit",
+   "plural": "Visits",
+   "role": "work",
+   "icon": "calendar",
+   "title_field": "customer",
+   "date_field": "scheduled_for",
+   "customer_field": "customer",
+   "recurring": true,
+   "fields": [
+    {
+     "key": "customer",
+     "label": "Pool owner",
+     "type": "reference",
+     "ref_entity": "pool_owner",
+     "required": true
+    },
+    {
+     "key": "pool",
+     "label": "Pool",
+     "type": "reference",
+     "ref_entity": "pool"
+    },
+    {
+     "key": "route",
+     "label": "Route",
+     "type": "reference",
+     "ref_entity": "route"
+    },
+    {
+     "key": "scheduled_for",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
+     "key": "visit_type",
+     "label": "Visit type",
+     "type": "choice",
+     "choices": [
+      "Weekly service",
+      "Repair",
+      "Green-to-clean",
+      "Opening",
+      "Inspection"
+     ],
+     "required": true
+    },
+    {
+     "key": "ph",
+     "label": "pH",
+     "type": "decimal",
+     "safe_min": 7.2,
+     "safe_max": 7.8
+    },
+    {
+     "key": "chlorine",
+     "label": "Chlorine",
+     "type": "decimal",
+     "unit": "ppm",
+     "safe_min": 1,
+     "safe_max": 3
+    },
+    {
+     "key": "pump_pressure",
+     "label": "Pump pressure",
+     "type": "number",
+     "unit": "psi",
+     "in_list": false
+    },
+    {
+     "key": "photo",
+     "label": "Photo",
+     "type": "photo",
+     "in_list": false
+    },
+    {
+     "key": "notes",
+     "label": "Notes",
+     "type": "long_text",
+     "in_list": false
+    }
+   ],
+   "statuses": [
+    {
+     "id": "scheduled",
+     "label": "Scheduled",
+     "tone": "info"
+    },
+    {
+     "id": "in_progress",
+     "label": "In progress",
+     "tone": "warning"
+    },
+    {
+     "id": "completed",
+     "label": "Completed",
+     "tone": "success",
+     "done": true
+    },
+    {
+     "id": "skipped",
+     "label": "Skipped",
+     "tone": "neutral",
+     "done": true
+    }
+   ]
+  },
+  {
+   "id": "estimate",
+   "label": "Repair estimate",
+   "plural": "Repair estimates",
+   "role": "estimate",
+   "icon": "file",
+   "title_field": "summary",
+   "customer_field": "customer",
+   "fields": [
+    {
+     "key": "summary",
+     "label": "Repair",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "customer",
+     "label": "Pool owner",
+     "type": "reference",
+     "ref_entity": "pool_owner",
+     "required": true
+    },
+    {
+     "key": "amount",
+     "label": "Amount",
+     "type": "money",
+     "required": true
+    },
+    {
+     "key": "details",
+     "label": "Details",
+     "type": "long_text",
+     "in_list": false
+    }
+   ],
+   "statuses": [
+    {
+     "id": "draft",
+     "label": "Draft"
+    },
+    {
+     "id": "sent",
+     "label": "Sent",
+     "tone": "info"
+    },
+    {
+     "id": "approved",
+     "label": "Approved",
+     "tone": "success",
+     "done": true
+    },
+    {
+     "id": "declined",
+     "label": "Declined",
+     "tone": "danger",
+     "done": true
+    }
+   ]
+  },
+  {
+   "id": "invoice",
+   "label": "Invoice",
+   "plural": "Invoices",
+   "role": "invoice",
+   "icon": "receipt",
+   "title_field": "number",
+   "customer_field": "customer",
+   "date_field": "due_date",
+   "fields": [
+    {
+     "key": "number",
+     "label": "Invoice",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "customer",
+     "label": "Pool owner",
+     "type": "reference",
+     "ref_entity": "pool_owner",
+     "required": true
+    },
+    {
+     "key": "amount",
+     "label": "Amount",
+     "type": "money",
+     "required": true
+    },
+    {
+     "key": "due_date",
+     "label": "Due",
+     "type": "date"
+    },
+    {
+     "key": "visit",
+     "label": "Visit",
+     "type": "reference",
+     "ref_entity": "visit",
+     "in_list": false
+    }
+   ],
+   "statuses": [
+    {
+     "id": "unpaid",
+     "label": "Unpaid",
+     "tone": "warning"
+    },
+    {
+     "id": "paid",
+     "label": "Paid",
+     "tone": "success",
+     "done": true
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "id": "visits",
+   "label": "Visits",
+   "entity": "visit",
+   "view": "calendar"
+  },
+  {
+   "id": "visit_board",
+   "label": "Today's board",
+   "entity": "visit",
+   "view": "board"
+  },
+  {
+   "id": "water_readings",
+   "label": "Water readings",
+   "entity": "visit",
+   "view": "log",
+   "columns": [
+    "customer",
+    "scheduled_for",
+    "ph",
+    "chlorine"
+   ]
+  },
+  {
+   "id": "routes",
+   "label": "Routes",
+   "entity": "route",
+   "view": "table"
+  },
+  {
+   "id": "pool_owners",
+   "label": "Pool owners",
+   "entity": "pool_owner",
+   "view": "table"
+  },
+  {
+   "id": "pools",
+   "label": "Pools",
+   "entity": "pool",
+   "view": "table"
+  },
+  {
+   "id": "estimates",
+   "label": "Repair estimates",
+   "entity": "estimate",
+   "view": "board"
+  },
+  {
+   "id": "invoices",
+   "label": "Invoices",
+   "entity": "invoice",
+   "view": "table"
+  }
+ ],
+ "nav": [
+  {
+   "label": "Work",
+   "items": [
+    "visits",
+    "visit_board",
+    "routes",
+    "water_readings"
+   ]
+  },
+  {
+   "label": "People",
+   "items": [
+    "pool_owners",
+    "pools",
+    "feature:staff"
+   ]
+  },
+  {
+   "label": "Money",
+   "items": [
+    "estimates",
+    "invoices",
+    "feature:expenses"
+   ]
+  },
+  {
+   "label": "Growth",
+   "items": [
+    "feature:calls",
+    "feature:sms",
+    "feature:reviews",
+    "feature:marketing",
+    "feature:retention",
+    "feature:analytics",
+    "feature:brain"
+   ]
+  }
+ ],
+ "home": [
+  {
+   "type": "today",
+   "label": "Visits today",
+   "entity": "visit",
+   "why": "You run weekly routes"
+  },
+  {
+   "type": "alerts",
+   "label": "Water out of range",
+   "entity": "visit",
+   "why": "Readings outside the safe range"
+  },
+  {
+   "type": "count",
+   "label": "Estimates waiting",
+   "entity": "estimate",
+   "statuses": [
+    "sent"
+   ],
+   "why": "You quote repairs first"
+  },
+  {
+   "type": "sum",
+   "label": "Unpaid invoices",
+   "entity": "invoice",
+   "field": "amount",
+   "statuses": [
+    "unpaid"
+   ]
+  }
+ ],
+ "automations": [
+  {
+   "id": "text_readings",
+   "label": "Text the readings after each visit",
+   "entity": "visit",
+   "trigger": "status_changed",
+   "to_status": "completed",
+   "action": "sms_customer",
+   "template": "{{business.name}}: your pool was serviced today. pH {{ph}}, chlorine {{chlorine}} ppm. {{notes}}",
+   "requires_approval": true
+  },
+  {
+   "id": "flag_chemistry",
+   "label": "Tell me when water is out of range",
+   "entity": "visit",
+   "trigger": "out_of_range",
+   "action": "notify_owner",
+   "template": "Out-of-range water at {{customer.name}}: pH {{ph}}, chlorine {{chlorine}}",
+   "requires_approval": false
+  },
+  {
+   "id": "approved_to_visit",
+   "label": "Schedule a repair visit when an estimate is approved",
+   "entity": "estimate",
+   "trigger": "status_changed",
+   "to_status": "approved",
+   "action": "create_record",
+   "target_entity": "visit",
+   "mapping": {
+    "customer": "customer",
+    "notes": "summary"
+   },
+   "defaults": {
+    "scheduled_for": "today",
+    "visit_type": "Repair"
+   },
+   "requires_approval": false
+  },
+  {
+   "id": "invoice_on_repair",
+   "label": "Draft an invoice when a visit is completed",
+   "entity": "visit",
+   "trigger": "status_changed",
+   "to_status": "completed",
+   "action": "create_record",
+   "target_entity": "invoice",
+   "mapping": {
+    "visit": "$id",
+    "customer": "$customer"
+   },
+   "defaults": {
+    "number": "Draft",
+    "amount": 0
+   },
+   "requires_approval": false
+  }
+ ],
+ "features": [
+  "calls",
+  "sms",
+  "reviews",
+  "marketing",
+  "retention",
+  "analytics",
+  "brain",
+  "staff",
+  "expenses"
+ ],
+ "phone_agent": {
+  "intake_entity": "visit",
+  "collects": [
+   "customer.name",
+   "customer.phone",
+   "customer.address",
+   "visit_type",
+   "scheduled_for",
+   "notes"
+  ],
+  "greeting": "Thanks for calling Blue Pools Austin. How can I help with your pool today?",
+  "never": [
+   "quote exact prices",
+   "promise same-day repairs"
+  ]
+ },
+ "services": [
+  "Weekly pool service",
+  "Repairs",
+  "Green-to-clean"
+ ],
+ "prices": {
+  "Weekly pool service (monthly)": 160
+ },
+ "hours": "Mon-Sat 7am-6pm",
+ "timezone": "America/Chicago",
+ "unknowns": [],
+ "explanations": {
+  "visit": "Every weekly stop and repair is a visit with its readings",
+  "water_readings": "Your pH and chlorine history per pool"
+ }
+}

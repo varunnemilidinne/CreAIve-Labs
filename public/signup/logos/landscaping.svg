@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="LANDSCAPING">
+  <!-- Original creAIve Labs artwork. Icon: Lucide (ISC license). -->
+  <rect width="400" height="400" fill="#efe6d8"/>
+  <circle cx="200" cy="150" r="108" fill="none" stroke="#4a4441" stroke-width="12"/>
+  <circle cx="200" cy="150" r="88" fill="#50c8a0"/>
+  <g transform="translate(144.8 94.8) scale(4.6)" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"></path><path d="M7 16v6"></path><path d="M13 19v3"></path><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"></path></g>
+  <text x="200" y="302" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="6" fill="#4a4441">LANDSCAPING</text>
+</svg>

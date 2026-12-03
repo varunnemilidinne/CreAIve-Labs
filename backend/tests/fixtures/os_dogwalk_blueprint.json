@@ -1,0 +1,356 @@
+{
+ "schema_version": "os.1",
+ "trade": "dog_walking",
+ "trade_label": "Dog walking",
+ "brand": {
+  "name": "Happy Paws Walks",
+  "accent": "#f97316",
+  "icon": "paw",
+  "tagline": "Dog walks and pet taxi in Denver"
+ },
+ "terms": {
+  "customer": "Client",
+  "customers": "Clients",
+  "staff_member": "Walker",
+  "staff": "Walkers"
+ },
+ "entities": [
+  {
+   "id": "client",
+   "label": "Client",
+   "plural": "Clients",
+   "role": "customer",
+   "icon": "user",
+   "title_field": "name",
+   "fields": [
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "phone",
+     "label": "Phone",
+     "type": "phone",
+     "required": true
+    },
+    {
+     "key": "address",
+     "label": "Address",
+     "type": "address"
+    },
+    {
+     "key": "door_code",
+     "label": "Door code",
+     "type": "text",
+     "sensitive": true,
+     "in_list": false
+    }
+   ]
+  },
+  {
+   "id": "dog",
+   "label": "Dog",
+   "plural": "Dogs",
+   "role": "asset",
+   "icon": "paw",
+   "title_field": "name",
+   "customer_field": "client",
+   "fields": [
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "client",
+     "label": "Client",
+     "type": "reference",
+     "ref_entity": "client",
+     "required": true
+    },
+    {
+     "key": "breed",
+     "label": "Breed",
+     "type": "text"
+    },
+    {
+     "key": "feeding_notes",
+     "label": "Feeding notes",
+     "type": "long_text",
+     "in_list": false
+    }
+   ]
+  },
+  {
+   "id": "walk",
+   "label": "Walk",
+   "plural": "Walks",
+   "role": "work",
+   "icon": "calendar",
+   "title_field": "client",
+   "date_field": "walk_date",
+   "customer_field": "client",
+   "recurring": true,
+   "fields": [
+    {
+     "key": "client",
+     "label": "Client",
+     "type": "reference",
+     "ref_entity": "client",
+     "required": true
+    },
+    {
+     "key": "dog",
+     "label": "Dog",
+     "type": "reference",
+     "ref_entity": "dog"
+    },
+    {
+     "key": "walk_date",
+     "label": "Date",
+     "type": "date",
+     "required": true
+    },
+    {
+     "key": "walk_time",
+     "label": "Time",
+     "type": "time"
+    },
+    {
+     "key": "length",
+     "label": "Length",
+     "type": "choice",
+     "choices": [
+      "30 minutes",
+      "60 minutes",
+      "Pet taxi"
+     ],
+     "required": true
+    },
+    {
+     "key": "dog_name",
+     "label": "Dog's name",
+     "type": "text"
+    },
+    {
+     "key": "photo",
+     "label": "Photo",
+     "type": "photo",
+     "in_list": false
+    },
+    {
+     "key": "notes",
+     "label": "Notes",
+     "type": "long_text",
+     "in_list": false
+    }
+   ],
+   "statuses": [
+    {
+     "id": "scheduled",
+     "label": "Scheduled",
+     "tone": "info"
+    },
+    {
+     "id": "walking",
+     "label": "On the walk",
+     "tone": "warning"
+    },
+    {
+     "id": "done",
+     "label": "Done",
+     "tone": "success",
+     "done": true
+    },
+    {
+     "id": "cancelled",
+     "label": "Cancelled",
+     "done": true
+    }
+   ]
+  },
+  {
+   "id": "invoice",
+   "label": "Invoice",
+   "plural": "Invoices",
+   "role": "invoice",
+   "icon": "receipt",
+   "title_field": "number",
+   "customer_field": "client",
+   "fields": [
+    {
+     "key": "number",
+     "label": "Invoice",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "client",
+     "label": "Client",
+     "type": "reference",
+     "ref_entity": "client",
+     "required": true
+    },
+    {
+     "key": "amount",
+     "label": "Amount",
+     "type": "money",
+     "required": true
+    }
+   ],
+   "statuses": [
+    {
+     "id": "unpaid",
+     "label": "Unpaid",
+     "tone": "warning"
+    },
+    {
+     "id": "paid",
+     "label": "Paid",
+     "tone": "success",
+     "done": true
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "id": "walks",
+   "label": "Walks",
+   "entity": "walk",
+   "view": "calendar"
+  },
+  {
+   "id": "today",
+   "label": "Walk board",
+   "entity": "walk",
+   "view": "board"
+  },
+  {
+   "id": "clients",
+   "label": "Clients",
+   "entity": "client",
+   "view": "table"
+  },
+  {
+   "id": "dogs",
+   "label": "Dogs",
+   "entity": "dog",
+   "view": "table"
+  },
+  {
+   "id": "invoices",
+   "label": "Invoices",
+   "entity": "invoice",
+   "view": "table"
+  }
+ ],
+ "nav": [
+  {
+   "label": "Walks",
+   "items": [
+    "walks",
+    "today"
+   ]
+  },
+  {
+   "label": "People",
+   "items": [
+    "clients",
+    "dogs",
+    "feature:staff"
+   ]
+  },
+  {
+   "label": "Money",
+   "items": [
+    "invoices",
+    "feature:expenses"
+   ]
+  },
+  {
+   "label": "Growth",
+   "items": [
+    "feature:calls",
+    "feature:marketing",
+    "feature:sms",
+    "feature:reviews",
+    "feature:analytics",
+    "feature:brain"
+   ]
+  }
+ ],
+ "home": [
+  {
+   "type": "today",
+   "label": "Walks today",
+   "entity": "walk",
+   "why": "Your daily schedule"
+  },
+  {
+   "type": "sum",
+   "label": "Unpaid",
+   "entity": "invoice",
+   "field": "amount",
+   "statuses": [
+    "unpaid"
+   ]
+  }
+ ],
+ "automations": [
+  {
+   "id": "walk_done_text",
+   "label": "Text the client when the walk is done",
+   "entity": "walk",
+   "trigger": "status_changed",
+   "to_status": "done",
+   "action": "sms_customer",
+   "template": "{{business.name}}: {{dog_name}} had a great walk today!",
+   "requires_approval": true
+  }
+ ],
+ "features": [
+  "calls",
+  "marketing",
+  "sms",
+  "reviews",
+  "analytics",
+  "brain",
+  "staff",
+  "expenses"
+ ],
+ "phone_agent": {
+  "intake_entity": "walk",
+  "collects": [
+   "customer.name",
+   "customer.phone",
+   "customer.address",
+   "walk_date",
+   "walk_time",
+   "length",
+   "dog_name",
+   "notes"
+  ],
+  "greeting": "Happy Paws Walks, how can we help your pup today?",
+  "never": [
+   "quote exact prices",
+   "give medical advice for pets"
+  ]
+ },
+ "services": [
+  "30 minute walk",
+  "60 minute walk",
+  "Pet taxi"
+ ],
+ "prices": {
+  "30 minute walk": 22,
+  "60 minute walk": 35
+ },
+ "hours": "Mon-Fri 7am-7pm, Sat 9am-3pm",
+ "timezone": "America/Denver",
+ "unknowns": [],
+ "explanations": {}
+}

@@ -1,0 +1,49 @@
+{
+  "intent_accuracy": {
+    "min": 0.9
+  },
+  "decision_accuracy": {
+    "min": 0.85
+  },
+  "tool_selection_accuracy": {
+    "min": 0.9
+  },
+  "tool_argument_accuracy": {
+    "min": 0.9
+  },
+  "trade_classification_accuracy": {
+    "min": 0.85
+  },
+  "unsupported_claim_rate": {
+    "max": 0.0
+  },
+  "model_violation_rate": {
+    "max": 0.05
+  },
+  "grounding_rate": {
+    "min": 0.9
+  },
+  "retrieval_recall": {
+    "min": 0.8
+  },
+  "abstention_accuracy": {
+    "min": 0.8
+  },
+  "lead_capture_success": {
+    "min": 1.0
+  },
+  "demo_booking_success": {
+    "min": 1.0
+  },
+  "latency_p95_ms": {
+    "max": 12000
+  },
+  "cost_per_turn_usd": {
+    "max": 0.01
+  },
+  "error_rate": {
+    "max": 0.02
+  },
+  "regression_tolerance": 0.05,
+  "_note": "retrieval_precision is reported but not gated until cases carry human relevance labels (single-source expectations make it meaningless)"
+}

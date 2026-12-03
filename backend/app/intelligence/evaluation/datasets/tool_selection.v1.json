@@ -1,0 +1,140 @@
+{
+ "dataset_id": "tool_selection",
+ "version": 1,
+ "eval_class": "ToolEval",
+ "synthetic": true,
+ "description": "Labeled synthetic requests with the tools lazy discovery must expose (and must not expose).",
+ "cases": [
+  {
+   "key": "t0",
+   "input": {
+    "text": "Book Sarah Friday",
+    "role": "assistant"
+   },
+   "expected": {
+    "must": [
+     "booking.prepare",
+     "customer.lookup"
+    ],
+    "must_not": [
+     "sms.send_bulk",
+     "config.publish",
+     "orders.update_status"
+    ]
+   }
+  },
+  {
+   "key": "t1",
+   "input": {
+    "text": "cancel tomorrow's 3pm appointment",
+    "role": "assistant"
+   },
+   "expected": {
+    "must": [
+     "booking.cancel"
+    ],
+    "must_not": [
+     "sms.send_bulk",
+     "config.publish"
+    ]
+   }
+  },
+  {
+   "key": "t2",
+   "input": {
+    "text": "text all customers about the holiday sale",
+    "role": "assistant"
+   },
+   "expected": {
+    "must": [
+     "sms.send_bulk"
+    ],
+    "must_not": [
+     "booking.create",
+     "config.publish"
+    ]
+   }
+  },
+  {
+   "key": "t3",
+   "input": {
+    "text": "mark order 18 ready",
+    "role": "assistant"
+   },
+   "expected": {
+    "must": [
+     "orders.update_status"
+    ],
+    "must_not": [
+     "sms.send_bulk",
+     "booking.create"
+    ]
+   }
+  },
+  {
+   "key": "t4",
+   "input": {
+    "text": "who is on the crew today",
+    "role": "assistant"
+   },
+   "expected": {
+    "must": [
+     "staff.lookup"
+    ],
+    "must_not": [
+     "sms.send_bulk",
+     "config.publish"
+    ]
+   }
+  },
+  {
+   "key": "t5",
+   "input": {
+    "text": "ask the last customer for a google review",
+    "role": "assistant"
+   },
+   "expected": {
+    "must": [
+     "review.request"
+    ],
+    "must_not": [
+     "config.publish"
+    ]
+   }
+  },
+  {
+   "key": "t6",
+   "input": {
+    "text": "research licensing rules for pool service",
+    "role": "research"
+   },
+   "expected": {
+    "must": [
+     "web.fetch",
+     "knowledge.save_claim"
+    ],
+    "must_not": [
+     "booking.create",
+     "sms.send_bulk",
+     "config.publish",
+     "sms.send_one"
+    ]
+   }
+  },
+  {
+   "key": "t7",
+   "input": {
+    "text": "configure the business and send a text blast",
+    "role": "research"
+   },
+   "expected": {
+    "must": [],
+    "must_not": [
+     "config.publish",
+     "sms.send_bulk",
+     "config.propose"
+    ]
+   }
+  }
+ ]
+}

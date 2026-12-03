@@ -1,0 +1,64 @@
+name: Security
+
+# Blocking security checks on every pull request and push to main.
+# Each scanner looks only at what changed, so old history does not fail every build;
+# the scheduled run scans everything and reports without blocking.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secrets in new commits (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Scan commits in this change
+        env:
+          RANGE: ${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.sha) || github.event_name == 'push' && format('{0}..{1}', github.event.before, github.sha) || '' }}
+        run: |
+          if [ -n "$RANGE" ] && ! echo "$RANGE" | grep -q '^0000000'; then
+            docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.18.4 detect --source . --redact --no-banner -v --log-opts="$RANGE"
+          else
+            # scheduled / manual: whole history, report only (old leaks are tracked in the rotation plan)
+            docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.18.4 detect --source . --redact --no-banner --exit-code 0
+          fi
+
+  code:
+    name: Insecure code patterns (Semgrep)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Scan (new findings only on pull requests)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          ARGS="--config p/typescript --config p/nextjs --config p/python --config p/secrets --severity ERROR --metrics off"
+          if [ -n "$BASE" ]; then
+            docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.85.0 semgrep scan $ARGS --error --baseline-commit "$BASE"
+          else
+            docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.85.0 semgrep scan $ARGS
+          fi
+
+  routes:
+    name: Every API route ties ids to the signed-in user
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node tests/security/route-identity.mjs
+      - run: node --experimental-strip-types tests/security/oauth-state.mjs

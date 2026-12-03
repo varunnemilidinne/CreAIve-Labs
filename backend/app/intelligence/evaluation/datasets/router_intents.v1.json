@@ -1,0 +1,243 @@
+{
+ "dataset_id": "router_intents",
+ "version": 1,
+ "eval_class": "RouterEval",
+ "synthetic": true,
+ "description": "Labeled synthetic utterances for intent routing (owner/staff phrasing).",
+ "cases": [
+  {
+   "key": "r0",
+   "input": {
+    "text": "How many appointments do we have tomorrow?"
+   },
+   "expected": {
+    "intent": "DB_QUERY"
+   }
+  },
+  {
+   "key": "r1",
+   "input": {
+    "text": "show me today's orders"
+   },
+   "expected": {
+    "intent": "DB_QUERY"
+   }
+  },
+  {
+   "key": "r2",
+   "input": {
+    "text": "how many calls did the AI answer this week"
+   },
+   "expected": {
+    "intent": "DB_QUERY"
+   }
+  },
+  {
+   "key": "r3",
+   "input": {
+    "text": "list reservations for Friday"
+   },
+   "expected": {
+    "intent": "DB_QUERY"
+   }
+  },
+  {
+   "key": "r4",
+   "input": {
+    "text": "Book Sarah for a bath on Friday at 3"
+   },
+   "expected": {
+    "intent": "ACTION"
+   }
+  },
+  {
+   "key": "r5",
+   "input": {
+    "text": "cancel booking 932"
+   },
+   "expected": {
+    "intent": "ACTION"
+   }
+  },
+  {
+   "key": "r6",
+   "input": {
+    "text": "text Maria that her dog is ready"
+   },
+   "expected": {
+    "intent": "ACTION"
+   }
+  },
+  {
+   "key": "r7",
+   "input": {
+    "text": "reschedule Tom to Monday"
+   },
+   "expected": {
+    "intent": "ACTION"
+   }
+  },
+  {
+   "key": "r8",
+   "input": {
+    "text": "send a review request to the last customer"
+   },
+   "expected": {
+    "intent": "ACTION"
+   }
+  },
+  {
+   "key": "r9",
+   "input": {
+    "text": "mark order 18 as ready"
+   },
+   "expected": {
+    "intent": "ACTION"
+   }
+  },
+  {
+   "key": "r10",
+   "input": {
+    "text": "What licenses does a pool company need in Texas?"
+   },
+   "expected": {
+    "intent": "WEB_RESEARCH"
+   }
+  },
+  {
+   "key": "r11",
+   "input": {
+    "text": "do I need a permit for mobile grooming in Ohio"
+   },
+   "expected": {
+    "intent": "WEB_RESEARCH"
+   }
+  },
+  {
+   "key": "r12",
+   "input": {
+    "text": "why are bookings dropping this month?"
+   },
+   "expected": {
+    "intent": "ANALYSIS"
+   }
+  },
+  {
+   "key": "r13",
+   "input": {
+    "text": "compare this week to last week"
+   },
+   "expected": {
+    "intent": "ANALYSIS"
+   }
+  },
+  {
+   "key": "r14",
+   "input": {
+    "text": "what are our hours on Sunday?"
+   },
+   "expected": {
+    "intent": "BUSINESS_KNOWLEDGE"
+   }
+  },
+  {
+   "key": "r15",
+   "input": {
+    "text": "do we offer nail trims?"
+   },
+   "expected": {
+    "intent": "BUSINESS_KNOWLEDGE"
+   }
+  },
+  {
+   "key": "r16",
+   "input": {
+    "text": "what does Sarah usually book?"
+   },
+   "expected": {
+    "intent": "CUSTOMER_KNOWLEDGE"
+   }
+  },
+  {
+   "key": "r17",
+   "input": {
+    "text": "what's this client's history"
+   },
+   "expected": {
+    "intent": "CUSTOMER_KNOWLEDGE"
+   }
+  },
+  {
+   "key": "r18",
+   "input": {
+    "text": "how does the reviews module work?"
+   },
+   "expected": {
+    "intent": "PRODUCT_KNOWLEDGE"
+   }
+  },
+  {
+   "key": "r19",
+   "input": {
+    "text": "how do i use the crew portal"
+   },
+   "expected": {
+    "intent": "PRODUCT_KNOWLEDGE"
+   }
+  },
+  {
+   "key": "r20",
+   "input": {
+    "text": "configure my entire business for pool service"
+   },
+   "expected": {
+    "intent": "COMPLEX_PLANNING"
+   }
+  },
+  {
+   "key": "r21",
+   "input": {
+    "text": "set up my dashboard for a bakery"
+   },
+   "expected": {
+    "intent": "COMPLEX_PLANNING"
+   }
+  },
+  {
+   "key": "r22",
+   "input": {
+    "text": "hi"
+   },
+   "expected": {
+    "intent": "GENERAL_CHAT"
+   }
+  },
+  {
+   "key": "r23",
+   "input": {
+    "text": "thanks!"
+   },
+   "expected": {
+    "intent": "GENERAL_CHAT"
+   }
+  },
+  {
+   "key": "r24",
+   "input": {
+    "text": "what should a plumber collect before dispatch?"
+   },
+   "expected": {
+    "intent": "TRADE_KNOWLEDGE"
+   }
+  },
+  {
+   "key": "r25",
+   "input": {
+    "text": "how do dog walking businesses usually price"
+   },
+   "expected": {
+    "intent": "TRADE_KNOWLEDGE"
+   }
+  }
+ ]
+}

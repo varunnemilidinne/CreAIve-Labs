@@ -1,0 +1,18 @@
+# Free hosting: one Oracle Cloud Always Free ARM VM (4 OCPU / 24 GB) running k3s.
+#   kubectl apply -k services/chat/k8s/free
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [../base, infra.yaml]
+patches:
+  - target: {kind: ConfigMap, name: chat-config}
+    patch: |-
+      - {op: replace, path: /data/TEMPORAL_NAMESPACE, value: default}
+      - {op: replace, path: /data/OTEL_EXPORTER_OTLP_ENDPOINT, value: ""}
+  - target: {kind: Ingress, name: chat-api}
+    patch: |-
+      - {op: replace, path: /spec/ingressClassName, value: traefik}
+      - {op: remove, path: /metadata/annotations/nginx.ingress.kubernetes.io~1proxy-buffering}
+      - {op: remove, path: /metadata/annotations/nginx.ingress.kubernetes.io~1proxy-read-timeout}
+  - target: {kind: HorizontalPodAutoscaler, name: chat-api}
+    patch: |-
+      - {op: replace, path: /spec/maxReplicas, value: 4}

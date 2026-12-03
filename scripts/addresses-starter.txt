@@ -1,0 +1,90 @@
+# Starter address list for CNN training data collection
+# Add your own addresses below — one per line
+# Mix of suburbs across different states, seasons, and lot sizes works best
+
+# ── Virginia / DC suburbs ─────────────────────────────────────────────────────
+13503 Copper Bed Rd, Herndon VA 20171
+2318 Gallows Rd, Vienna VA 22182
+9408 Lee Hwy, Fairfax VA 22031
+4201 Cathedral Ave NW, Washington DC 20016
+8605 Irvington Ave, Bethesda MD 20817
+11200 Kenilworth Ave, Garrett Park MD 20896
+6512 Cavalier Corridor, Alexandria VA 22310
+3821 Military Rd NW, Washington DC 20015
+
+# ── North Carolina ────────────────────────────────────────────────────────────
+4821 Carriage Club Dr, Charlotte NC 28226
+1105 Westbrook Dr, Chapel Hill NC 27514
+3609 Glendale Ave, Raleigh NC 27609
+8201 Glenwood Ave, Raleigh NC 27612
+2904 Wycliff Rd, Raleigh NC 27607
+
+# ── Texas ─────────────────────────────────────────────────────────────────────
+6218 Chevy Chase Dr, Houston TX 77057
+3803 Greystone Dr, Austin TX 78731
+5602 Bent Tree Forest Dr, Dallas TX 75248
+4309 Stonewall St, Plano TX 75093
+2201 Keller Springs Rd, Carrollton TX 75006
+
+# ── Florida ───────────────────────────────────────────────────────────────────
+8201 SW 57th Ave, Miami FL 33143
+4718 W Bay To Bay Blvd, Tampa FL 33629
+2820 Corrine Dr, Orlando FL 32803
+9201 Sunrise Lakes Blvd, Sunrise FL 33322
+3218 Hanson St, Fort Lauderdale FL 33312
+
+# ── Georgia ───────────────────────────────────────────────────────────────────
+4512 Habersham Rd NW, Atlanta GA 30305
+2818 Andrews Dr NW, Atlanta GA 30305
+6301 Roswell Rd NE, Sandy Springs GA 30328
+1205 Dunwoody Village Pkwy, Atlanta GA 30338
+3408 Tuxedo Rd NW, Atlanta GA 30305
+
+# ── Illinois ──────────────────────────────────────────────────────────────────
+1425 Sheridan Rd, Winnetka IL 60093
+721 Woodland Ave, Kenilworth IL 60043
+3204 Central Ave, Wilmette IL 60091
+820 Elm St, Winnetka IL 60093
+428 Linden Ave, Wilmette IL 60091
+
+# ── Washington state ──────────────────────────────────────────────────────────
+4521 E Republican St, Seattle WA 98112
+12205 SE 56th St, Bellevue WA 98006
+3204 76th Ave SE, Mercer Island WA 98040
+8401 NE 10th St, Medina WA 98039
+1204 SW Sunset Blvd, Renton WA 98057
+
+# ── California ────────────────────────────────────────────────────────────────
+1205 Linda Vista Ave, Pasadena CA 91103
+4521 Laurel Canyon Blvd, Studio City CA 91604
+321 Cherry Ln, San Jose CA 95112
+8204 La Jolla Shores Dr, La Jolla CA 92037
+2105 Divisadero St, San Francisco CA 94115
+
+# ── Colorado ──────────────────────────────────────────────────────────────────
+3204 S Race St, Denver CO 80210
+7521 Coors Bypass NW, Albuquerque NM 87120
+1205 Table Mesa Dr, Boulder CO 80303
+4312 S Steele St, Denver CO 80237
+6201 S Holly St, Centennial CO 80121
+
+# ── Minnesota ─────────────────────────────────────────────────────────────────
+4521 Fremont Ave S, Minneapolis MN 55419
+2204 Fairmount Ave, Saint Paul MN 55105
+8205 Cedar Lake Rd, Saint Louis Park MN 55426
+3801 W 44th St, Minneapolis MN 55410
+720 Summit Ave, Saint Paul MN 55105
+
+# ── New Jersey ────────────────────────────────────────────────────────────────
+420 Ridgewood Ave, Glen Ridge NJ 07028
+5 Chestnut Ave, Westfield NJ 07090
+218 Elm St, Westfield NJ 07090
+42 Mountain Ave, Montclair NJ 07042
+805 Forest Ave, Glen Ridge NJ 07028
+
+# ── Ohio ──────────────────────────────────────────────────────────────────────
+4521 Drexel Dr, Columbus OH 43220
+2204 Coventry Rd, Cleveland Heights OH 44118
+7201 Yankee Rd, Liberty Township OH 45044
+3408 Exeter Rd, Upper Arlington OH 43221
+1205 Galewood Rd, Columbus OH 43212

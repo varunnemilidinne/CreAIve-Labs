@@ -1,0 +1,76 @@
+name: AI evals
+
+# Regression gates for the Intelligence Runtime.
+#  - Deterministic suites (router rules, tool selection + privilege safety,
+#    confidence engine, injection defense, workflow simulation) on every change.
+#  - Model suite (planner vs golden business configs): manual only (paid). Blocks on regression.
+on:
+  pull_request:
+    paths: ["backend/**"]
+  push:
+    branches: [main]
+    paths: ["backend/**"]
+  # No schedule: the model suite calls Claude (paid). Run it from /dashboard/ops ("Run AI tests")
+  # or GitHub > Actions > AI evals > Run workflow. Deterministic suites (free, offline) still run on changes.
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Max golden cases for the model suite"
+        default: "6"
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r backend/requirements.txt
+      - name: Deterministic eval gate
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://offline.invalid
+          SUPABASE_SERVICE_ROLE_KEY: offline
+        run: python -m backend.app.intelligence.evaluation.runner --suites deterministic --gate --trigger ci > evals.json
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        if: always()
+        with:
+          name: deterministic-evals
+          path: evals.json
+          retention-days: 7
+
+  model:
+    needs: deterministic
+    if: github.event_name == 'workflow_dispatch'      # paid model calls: manual only
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      EMBED_FUNCTION_SECRET: ${{ secrets.EMBED_FUNCTION_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r backend/requirements.txt
+      - name: Store deterministic results
+        run: python -m backend.app.intelligence.evaluation.runner --suites deterministic --store --trigger ${{ github.event_name }} > /dev/null
+      - name: Planner model suite (gated)
+        run: python -m backend.app.intelligence.evaluation.runner --suites configuration_planner --store --gate --limit ${{ github.event.inputs.limit || '6' }} --trigger ${{ github.event_name }} > model-evals.json
+      - name: Business outcomes (stored)
+        if: always()
+        run: python -m backend.app.intelligence.evaluation.runner --suites business_outcomes --store --trigger ${{ github.event_name }} > /dev/null
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        if: always()
+        with:
+          name: model-evals
+          path: model-evals.json
+          retention-days: 7

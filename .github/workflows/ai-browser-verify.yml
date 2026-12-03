@@ -1,0 +1,40 @@
+name: AI browser verification
+
+# Real UI verification of a generated business configuration before it is
+# published (BusinessOnboardingWorkflow step browser_verify). Signs in as the
+# tenant's owner (and crew, if any) with a one-time admin link, opens every
+# enabled module page, and reports results back to the workflow.
+on:
+  repository_dispatch:
+    types: [ai-browser-verify]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04   # Playwright 1.60 has no browsers for ubuntu-latest (26.04) yet
+    timeout-minutes: 25
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
+      DISPATCH_SECRET: ${{ secrets.NOTIFY_DISPATCH_SECRET }}
+      VERIFY_PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Verify configuration pages
+        run: npx playwright test -c playwright.ai.config.ts
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        if: always()
+        with:
+          name: ai-verify-${{ github.event.client_payload.run_id }}
+          path: ai-verify-results/
+          retention-days: 7

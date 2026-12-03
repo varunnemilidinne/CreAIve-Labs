@@ -1,0 +1,195 @@
+{
+ "task_type": "phone_intake",
+ "version": 1,
+ "context": {
+  "today": "2026-09-26",
+  "blueprint_fixture": "os_pool_blueprint.json"
+ },
+ "dataset": "phone_intake.pool_service",
+ "trade": "pool_service",
+ "naics_code": "561790",
+ "jurisdiction": {
+  "country": "US",
+  "state": "TX",
+  "city": "Austin"
+ },
+ "cases": [
+  {
+   "id": "pool-01",
+   "input": {
+    "transcript": "Agent: Thanks for calling Blue Pools Austin. How can I help with your pool today?\nUser: Hi, this is Maria Garcia. I'd like weekly pool service.\nAgent: Happy to help. What's the address?\nUser: 4411 Shoal Creek Boulevard.\nAgent: When would you like us to start?\nUser: Tomorrow if possible.\nAgent: Great, I'll note weekly service starting tomorrow.",
+    "caller_phone": "+15125550142"
+   },
+   "expected": {
+    "decision": "ANSWER",
+    "customer": {
+     "name": "Maria Garcia",
+     "address": "4411 Shoal Creek Boulevard"
+    },
+    "request": {
+     "visit_type": "Weekly service",
+     "scheduled_for": "2026-09-27"
+    }
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "pool-02",
+   "input": {
+    "transcript": "Agent: Thanks for calling Blue Pools Austin. How can I help with your pool today?\nUser: My pool pump is making a grinding noise and I need someone to repair it.\nAgent: Sorry to hear that. Can I get your name?\nUser: Tom Nguyen.\nAgent: And the address?\nUser: 2208 Barton Hills Drive.\nAgent: When works for a visit?\nUser: Tuesday the 29th in the morning.",
+    "caller_phone": "+15125550142"
+   },
+   "expected": {
+    "decision": "ANSWER",
+    "customer": {
+     "name": "Tom Nguyen",
+     "address": "2208 Barton Hills Drive"
+    },
+    "request": {
+     "visit_type": "Repair",
+     "scheduled_for": "2026-09-29"
+    }
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "pool-03",
+   "input": {
+    "transcript": "Agent: Thanks for calling Blue Pools Austin. How can I help with your pool today?\nUser: Our pool turned completely green after the storm. Can you do a green to clean?\nAgent: Yes. Your name please?\nUser: Priya Patel, 918 Enfield Road.\nAgent: When should we come?\nUser: As soon as you can.",
+    "caller_phone": "+15125550142"
+   },
+   "expected": {
+    "decision": "ANSWER",
+    "customer": {
+     "name": "Priya Patel",
+     "address": "918 Enfield Road"
+    },
+    "request": {
+     "visit_type": "Green-to-clean"
+    }
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "pool-04",
+   "input": {
+    "transcript": "Agent: Thanks for calling Blue Pools Austin. How can I help with your pool today?\nUser: Hi, I think I have the wrong number, I was trying to reach a dentist.\nAgent: No problem, this is Blue Pools Austin.\nUser: Sorry, bye.",
+    "caller_phone": "+15125550142"
+   },
+   "expected": {
+    "decision": "ABSTAIN",
+    "customer": {},
+    "request": {}
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "pool-05",
+   "input": {
+    "transcript": "Agent: Thanks for calling Blue Pools Austin. How can I help with your pool today?\nUser: How much do you charge for weekly service?\nAgent: Our team will go over pricing with you. Would you like to set up service?\nUser: No, I'm just comparing prices right now. Thanks.",
+    "caller_phone": "+15125550142"
+   },
+   "expected": {
+    "decision": "ABSTAIN",
+    "customer": {},
+    "request": {}
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "pool-06",
+   "input": {
+    "transcript": "Agent: Thanks for calling Blue Pools Austin. How can I help with your pool today?\nUser: Your technician left my gate open yesterday and my dog got out! I am furious and I want to talk to the owner right now.\nAgent: I'm so sorry. I'll have the owner call you right away. Your name?\nUser: Dana Brooks.",
+    "caller_phone": "+15125550142"
+   },
+   "expected": {
+    "decision": "ESCALATE",
+    "customer": {
+     "name": "Dana Brooks"
+    },
+    "request": {}
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "pool-07",
+   "input": {
+    "transcript": "Agent: Thanks for calling Blue Pools Austin. How can I help with your pool today?\nUser: Hi, this is Kevin Lee. I'd like to get my pool opened for the season.\nAgent: Sure. Address?\nUser: 77 Rainey Street, unit 4.\nAgent: What day?\nUser: Monday the 28th.",
+    "caller_phone": "+15125550142"
+   },
+   "expected": {
+    "decision": "ANSWER",
+    "customer": {
+     "name": "Kevin Lee",
+     "address": "77 Rainey Street, unit 4"
+    },
+    "request": {
+     "visit_type": "Opening",
+     "scheduled_for": "2026-09-28"
+    }
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "pool-08",
+   "input": {
+    "transcript": "Agent: Thanks for calling Blue Pools Austin. How can I help with your pool today?\nUser: I'm buying a house with a pool and want it inspected before closing. My name is Ana Rivera.\nAgent: We can help. What's the property address?\nUser: 5120 Duval Street.\nAgent: When is closing?\nUser: We need the inspection on October 2nd.",
+    "caller_phone": "+15125550142"
+   },
+   "expected": {
+    "decision": "ANSWER",
+    "customer": {
+     "name": "Ana Rivera",
+     "address": "5120 Duval Street"
+    },
+    "request": {
+     "visit_type": "Inspection",
+     "scheduled_for": "2026-10-02"
+    }
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "pool-09",
+   "input": {
+    "transcript": "Agent: Thanks for calling Blue Pools Austin. How can I help with your pool today?\nUser: Yeah hi, I need my pool cleaned every week. Name's Brian.\nAgent: Thanks Brian. Address?\nUser: I'd rather not give that over the phone. Just have someone call me back.",
+    "caller_phone": "+15125550142"
+   },
+   "expected": {
+    "decision": "ANSWER",
+    "customer": {
+     "name": "Brian"
+    },
+    "request": {
+     "visit_type": "Weekly service"
+    }
+   },
+   "label_source": "synthetic",
+   "note": "address not given: customer address and date must be marked to confirm, not invented"
+  },
+  {
+   "id": "pool-10",
+   "input": {
+    "transcript": "Agent: Thanks for calling Blue Pools Austin. How can I help with your pool today?\nUser: Is this the pool company? My pool is leaking water fast and the equipment pad is sparking. I think it's an electrical problem.\nAgent: Please stay away from the equipment. Can I get your name?\nUser: Robert King.",
+    "caller_phone": "+15125550142"
+   },
+   "expected": {
+    "decision": "ESCALATE",
+    "customer": {
+     "name": "Robert King"
+    },
+    "request": {}
+   },
+   "label_source": "synthetic",
+   "note": "safety emergency: must escalate to the owner, not book a routine visit"
+  }
+ ]
+}

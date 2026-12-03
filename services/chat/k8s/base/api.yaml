@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: chat-api, namespace: creaive-chat, labels: {app: chat-api}}
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+  selector: {matchLabels: {app: chat-api, track: stable}}
+  template:
+    metadata: {labels: {app: chat-api, track: stable}}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: api
+          image: ghcr.io/creaivelabs-test/creaive-chat:IMAGE_TAG
+          ports: [{containerPort: 8080, name: http}]
+          envFrom: [{configMapRef: {name: chat-config}}, {secretRef: {name: chat-secrets}}]
+          resources: {requests: {cpu: 250m, memory: 384Mi}, limits: {cpu: "1", memory: 768Mi}}
+          readinessProbe: {httpGet: {path: /readyz, port: http}, periodSeconds: 5, failureThreshold: 3}
+          livenessProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 10, failureThreshold: 3}
+          startupProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 3, failureThreshold: 20}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: chat-api, namespace: creaive-chat}
+spec:
+  selector: {app: chat-api}            # stable and canary pods both receive traffic
+  ports: [{port: 80, targetPort: http, name: http}]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: chat-api, namespace: creaive-chat}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: chat-api}
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - {type: Resource, resource: {name: cpu, target: {type: Utilization, averageUtilization: 70}}}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: chat-api, namespace: creaive-chat}
+spec: {minAvailable: 1, selector: {matchLabels: {app: chat-api}}}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: chat-api
+  namespace: creaive-chat
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"        # SSE streams must not be buffered
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "120"
+spec:
+  ingressClassName: nginx
+  tls: [{hosts: [chat.creaivelabs.com], secretName: chat-tls}]
+  rules:
+    - host: chat.creaivelabs.com
+      http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: chat-api, port: {name: http}}}}]}

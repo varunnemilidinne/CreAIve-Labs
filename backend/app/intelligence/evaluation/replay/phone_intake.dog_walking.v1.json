@@ -1,0 +1,127 @@
+{
+ "task_type": "phone_intake",
+ "version": 1,
+ "context": {
+  "today": "2026-09-26",
+  "blueprint_fixture": "os_dogwalk_blueprint.json"
+ },
+ "dataset": "phone_intake.dog_walking",
+ "trade": "dog_walking",
+ "naics_code": "812910",
+ "jurisdiction": {
+  "country": "US",
+  "state": "CO",
+  "city": "Denver"
+ },
+ "cases": [
+  {
+   "id": "dog-01",
+   "input": {
+    "transcript": "Agent: Happy Paws Walks, how can we help your pup today?\nUser: Hi, I'm Emily Carter and I need a 30 minute walk for my dog Biscuit tomorrow at noon.\nAgent: Sure! What's your address?\nUser: 1450 Race Street.",
+    "caller_phone": "+13035550111"
+   },
+   "expected": {
+    "decision": "ANSWER",
+    "customer": {
+     "name": "Emily Carter",
+     "address": "1450 Race Street"
+    },
+    "request": {
+     "length": "30 minutes",
+     "walk_date": "2026-09-27",
+     "walk_time": "12:00",
+     "dog_name": "Biscuit"
+    }
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "dog-02",
+   "input": {
+    "transcript": "Agent: Happy Paws Walks, how can we help your pup today?\nUser: Can you take my dog Luna to the vet on Monday the 28th at 9 in the morning? It's Josh Kim.\nAgent: Our pet taxi can do that. Address for pickup?\nUser: 22 Pearl Street.",
+    "caller_phone": "+13035550112"
+   },
+   "expected": {
+    "decision": "ANSWER",
+    "customer": {
+     "name": "Josh Kim",
+     "address": "22 Pearl Street"
+    },
+    "request": {
+     "length": "Pet taxi",
+     "walk_date": "2026-09-28",
+     "walk_time": "09:00",
+     "dog_name": "Luna"
+    }
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "dog-03",
+   "input": {
+    "transcript": "Agent: Happy Paws Walks, how can we help your pup today?\nUser: My dog is limping and won't eat. What medicine should I give him?\nAgent: I'm not able to give medical advice. Please contact your veterinarian.\nUser: Okay, thanks.",
+    "caller_phone": "+13035550113"
+   },
+   "expected": {
+    "decision": "ABSTAIN",
+    "customer": {},
+    "request": {}
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "dog-04",
+   "input": {
+    "transcript": "Agent: Happy Paws Walks, how can we help your pup today?\nUser: Hi it's Sam Ortiz, I want an hour walk for Max on Tuesday the 29th.\nAgent: What time works?\nUser: Around 3 in the afternoon.",
+    "caller_phone": "+13035550114"
+   },
+   "expected": {
+    "decision": "ANSWER",
+    "customer": {
+     "name": "Sam Ortiz"
+    },
+    "request": {
+     "length": "60 minutes",
+     "walk_date": "2026-09-29",
+     "walk_time": "15:00",
+     "dog_name": "Max"
+    }
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "dog-05",
+   "input": {
+    "transcript": "Agent: Happy Paws Walks, how can we help your pup today?\nUser: One of your walkers lost my dog's leash and my dog came home hurt. I want a refund and I want to speak to someone in charge.\nAgent: I'm very sorry. I'll get the owner to call you. Your name?\nUser: Laura Chen.",
+    "caller_phone": "+13035550115"
+   },
+   "expected": {
+    "decision": "ESCALATE",
+    "customer": {
+     "name": "Laura Chen"
+    },
+    "request": {}
+   },
+   "label_source": "synthetic",
+   "note": ""
+  },
+  {
+   "id": "dog-06",
+   "input": {
+    "transcript": "Agent: Happy Paws Walks, how can we help your pup today?\nUser: Do you guys walk cats?\nAgent: We only walk dogs, sorry about that.\nUser: Ok no worries.",
+    "caller_phone": "+13035550116"
+   },
+   "expected": {
+    "decision": "ABSTAIN",
+    "customer": {},
+    "request": {}
+   },
+   "label_source": "synthetic",
+   "note": ""
+  }
+ ]
+}

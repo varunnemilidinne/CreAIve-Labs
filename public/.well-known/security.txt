@@ -1,0 +1,5 @@
+# Found a security problem? Please tell us privately before sharing it.
+Contact: mailto:hello@creaivelabs.com
+Expires: 2027-09-24T00:00:00Z
+Preferred-Languages: en
+Canonical: https://app.creaivelabs.com/.well-known/security.txt

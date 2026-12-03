@@ -1,0 +1,44 @@
+name: Database migrations
+
+# Applies db/migrations in order (ledger: public.schema_migrations).
+# Runs on every push that changes a migration, or manually (also for rollback).
+on:
+  push:
+    branches: [main]
+    paths: ["db/migrations/**"]
+  workflow_dispatch:
+    inputs:
+      rollback:
+        description: "Migration version to roll back (e.g. 0003). Leave empty to apply pending."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-migrate
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Status before
+        run: python db/scripts/migrate.py --status
+      - name: Roll back
+        if: github.event.inputs.rollback != ''
+        run: python db/scripts/migrate.py --rollback "${{ github.event.inputs.rollback }}"
+      - name: Apply pending
+        if: github.event.inputs.rollback == ''
+        run: python db/scripts/migrate.py
+      - name: Status after
+        run: python db/scripts/migrate.py --status
