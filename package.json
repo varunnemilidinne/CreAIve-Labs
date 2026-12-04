@@ -19,7 +19,7 @@
     "@anthropic-ai/sdk": "^0.91.1",
     "@capacitor/android": "^8.3.2",
     "@capacitor/app": "^8.1.0",
-    "@capacitor/cli": "^8.3.1",
+    "@capacitor/cli": "^9.0.0",
     "@capacitor/core": "^8.3.1",
     "@capacitor/ios": "^8.3.1",
     "@capacitor/push-notifications": "^8.1.2",
