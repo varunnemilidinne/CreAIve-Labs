@@ -62,3 +62,7 @@ services/**/__pycache__/
 
 # Playwright login state (never commit)
 tests/.auth/
+
+# Generated test output (never commit)
+playwright-report/
+test-results/

@@ -5,6 +5,20 @@
 > **Proof:** 211 API routes · 121 backend tests · 120-case eval gate · 0 of 303 tables publicly readable · research cost $2.41 → $1.16 per run.
 > **Design:** [Read the full system design](https://github.com/varunnemilidinne/varunnemilidinne/blob/main/docs/creaivelabs.md)
 
+## Timeline
+
+Built from **Apr 2026 to Nov 2026** in a private development repository: **396 commits**. This public repository is a cleaned copy of that code, with keys and personal data removed, so its own history starts in December 2026.
+
+| Month | Commits | What shipped |
+|---|---|---|
+| Apr 2026 | `███       ` 36 | Grooming dashboard, multi-tenant system, staff portal, AI phone calls that collect deposits |
+| May 2026 | `██████████` 133 | Universal dashboard for any business type, business template library, signup review portal |
+| Jun 2026 | `████████  ` 103 | Auto-generated trade dashboards, admin build monitor with token-cost tracking |
+| Sep 2026 | `██████    ` 75 | Default-deny API, tenant isolation in the database, strict webhooks, staged releases with rollback, website assistant on Kubernetes |
+| Oct 2026 | `█         ` 18 | Security hardening (tenant pinning, signed OAuth state, scans), dependency patches |
+| Nov 2026 | `██        ` 31 | ChatGPT app card with signup hand-off, landscaping phone-to-quote from owner rate cards |
+
+
 
 **Live:** [app.creaivelabs.com](https://app.creaivelabs.com) · [iOS](https://apps.apple.com) · [Android](https://play.google.com)
 
