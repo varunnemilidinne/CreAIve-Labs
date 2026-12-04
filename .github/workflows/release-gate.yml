@@ -48,7 +48,7 @@ jobs:
         run: python scripts/security/cross_tenant.py
       - name: Gate (tests, evals, replay, outcomes, calibration, security, latency, cost, regression)
         run: python -m backend.app.intelligence.reliability.gate --record --change "${{ github.event.inputs.change || 'code' }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         continue-on-error: true
         if: always()
         with:

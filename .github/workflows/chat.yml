@@ -59,7 +59,7 @@ jobs:
       - run: pip install -q -r requirements-dev.txt
       - name: RAG + chat replay evals (golden dataset, real model, live knowledge base)
         run: python -m evals.run --gate --record --concurrency 4
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         continue-on-error: true       # a full storage quota must not fail the evals
         with: {name: "chat-eval-${{ github.sha }}", path: services/chat/evals/last_run.json, retention-days: 7}
@@ -109,7 +109,7 @@ jobs:
       - name: Playwright (chat API contract + widget harness)
         env: {CHAT_API_URL: "http://localhost:8080", SITE_CHAT_TOKEN: pw}
         run: npx playwright test -c tests/chat/playwright.chat.config.ts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()                 # report only when something broke
         continue-on-error: true
         with: {name: chat-playwright, path: playwright-report, retention-days: 3}
