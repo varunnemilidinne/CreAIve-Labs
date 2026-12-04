@@ -20,7 +20,7 @@ jobs:
       - name: Install script dependencies
         run: npm install @anthropic-ai/sdk @supabase/supabase-js twilio --no-save --legacy-peer-deps
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install intelligence runtime
