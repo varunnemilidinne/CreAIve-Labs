@@ -1,5 +1,11 @@
 # creAIve Labs — Multi-Tenant GenAI SaaS Platform
 
+> **What:** an AI platform for local service businesses: 15 trade dashboards, a website assistant and AI phone agents on one multi-tenant runtime.
+> **Why:** small businesses need AI they can trust: no wrong data written, no customer's records visible to another.
+> **Proof:** 211 API routes · 121 backend tests · 120-case eval gate · 0 of 303 tables publicly readable · research cost $2.41 → $1.16 per run.
+> **Design:** [Read the full system design](https://github.com/VarunReddyN/varunreddyn/blob/main/docs/creaivelabs.md)
+
+
 **Live:** [app.creaivelabs.com](https://app.creaivelabs.com) · [iOS](https://apps.apple.com) · [Android](https://play.google.com)
 
 Production multi-tenant AI platform built by a single engineer in under 3 months. Service businesses sign up, a zero-touch AI pipeline researches their industry, generates a fully custom dashboard, runs the database migration, and deploys to production — in under 10 minutes, with no manual engineering per client.
