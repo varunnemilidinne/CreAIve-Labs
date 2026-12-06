@@ -36,7 +36,7 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: https://offline.invalid
           SUPABASE_SERVICE_ROLE_KEY: offline
         run: python -m backend.app.intelligence.evaluation.runner --suites deterministic --gate --trigger ci > evals.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         continue-on-error: true
         if: always()
         with:
@@ -67,7 +67,7 @@ jobs:
       - name: Business outcomes (stored)
         if: always()
         run: python -m backend.app.intelligence.evaluation.runner --suites business_outcomes --store --trigger ${{ github.event_name }} > /dev/null
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         continue-on-error: true
         if: always()
         with:
