@@ -93,7 +93,7 @@ jobs:
       # filled the account's 500 MB Actions storage and failed every job's uploads.
       - name: Build image
         run: docker build -f services/chat/Dockerfile --build-arg GIT_SHA=${{ github.sha }} -t $IMAGE:${{ github.sha }} .
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with: {node-version: "22", cache: npm}
       - run: npm ci --ignore-scripts && npx playwright install --with-deps chromium
       - name: Start the chat API

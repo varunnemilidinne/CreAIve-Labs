@@ -58,7 +58,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with: { node-version: "22" }
       - run: node tests/security/route-identity.mjs
       - run: node --experimental-strip-types tests/security/oauth-state.mjs
