@@ -1,5 +1,8 @@
 "use client"
 
+import { businessColor } from "@/lib/business-color"
+import { businessCategory } from "@/lib/business-category"
+
 import { useEffect, useState } from "react"
 import { supabase } from "@/lib/supabase"
 import { useRouter } from "next/navigation"
@@ -231,17 +234,17 @@ export default function ClientsPage() {
               ) : (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {tenants.map(t => {
-                    const bizColors: Record<string, string> = { restaurant: "#e05555", landscaping: "#50c8a0", contractor: "#e07030", grooming: "#c47a2b", barbershop: "#c47a2b", barber: "#c47a2b", spa: "#9b6dca", clinic: "#0ea5e9", gym: "#f43f5e", fitness: "#f43f5e", auto: "#64748b", foodtruck: "#fb923c", "food truck": "#fb923c", photography: "#a78bfa" }
-                    const color = bizColors[t.business_type] ?? "#8060e0"
+                    const color = businessColor(t.id)
+                    const tint = (pct: number) => `color-mix(in srgb, ${color} ${pct}%, transparent)`
                     return (
-                      <div key={t.id} className="rounded-2xl border bg-[#0a0a0a] p-5 flex flex-col" style={{ borderColor: color + "33" }}>
+                      <div key={t.id} className="rounded-2xl border bg-[#0a0a0a] p-5 flex flex-col" style={{ borderColor: tint(20) }}>
                         <div className="flex items-start gap-3 mb-4">
-                          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: color + "18" }}>
-                            <Building2 style={{ color, width: 20, height: 20 }} />
+                          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: tint(10) }}>
+                            <Building2 style={{ color: `color-mix(in srgb, ${color} 55%, white)`, width: 20, height: 20 }} />
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="font-bold text-white text-sm truncate">{t.name}</div>
-                            <div className="text-xs capitalize mt-0.5" style={{ color }}>{t.business_type}</div>
+                            <div className="text-xs mt-0.5" style={{ color: `color-mix(in srgb, ${color} 55%, white)` }} title={businessCategory(t).group}>{businessCategory(t).label}</div>
                           </div>
                           <button onClick={() => openEditModal(t)} className="text-gray-600 hover:text-white transition-colors flex-shrink-0">
                             <Pencil className="h-3.5 w-3.5" />
@@ -265,7 +268,7 @@ export default function ClientsPage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex-1 flex items-center justify-center gap-1.5 text-xs font-semibold py-2 rounded-xl border transition-colors"
-                            style={{ color, borderColor: color + "44", background: color + "11" }}
+                            style={{ color: `color-mix(in srgb, ${color} 55%, white)`, borderColor: tint(27), background: tint(7) }}
                           >
                             <ExternalLink className="h-3.5 w-3.5" /> Open Dashboard
                           </a>
@@ -300,7 +303,7 @@ export default function ClientsPage() {
                       </button>
                       <div className="mb-4 pr-6">
                         <h3 className="font-bold text-white">{c.company_name}</h3>
-                        <p className="text-xs text-gray-500 mt-0.5">{c.business_type}</p>
+                        <p className="text-xs text-gray-500 mt-0.5">{businessCategory({ name: c.company_name, business_type: c.business_type }).label}</p>
                       </div>
                       <div className="space-y-2">
                         <div className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border ${statusColor(c.status)}`}>

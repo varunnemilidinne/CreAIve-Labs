@@ -7,7 +7,15 @@ const supabaseAdmin = createClient(
   { auth: { autoRefreshToken: false, persistSession: false } }
 )
 
-const OWNER_ROLES = ["landscaping", "restaurant", "grooming", "contractor", "admin", "os"]
+// Business owners who can manage staff logins for their own business. Every business has Staff and crew
+// tools, so every owner role is here (spa and clinic screens already called this API but were refused).
+const OWNER_ROLES = ["landscaping", "restaurant", "grooming", "contractor", "admin", "os",
+  "spa", "clinic", "gym", "fitness", "auto", "foodtruck", "photography", "plumb", "indiabazar", "r22", "other",
+  "universal", "cleaning", "realestate", "dental", "plumber", "autodetail", "tutoring", "nailsalon", "catering", "retail"]
+// Roles an owner may give a new login. Staff roles only: an owner must never be able to mint an
+// owner, admin or platform role (e.g. role: "admin" in the request body).
+const STAFF_ROLES = ["crew", "os_staff", "grooming_staff", "restaurant_staff", "landscaping_staff", "contractor_staff",
+  "landscaping_crew", "contractor_crew", "spa_staff", "clinic_staff"]
 
 async function getOwnerProfile(req: NextRequest) {
   const token = req.headers.get("authorization")?.replace("Bearer ", "")
@@ -27,6 +35,7 @@ export async function POST(req: NextRequest) {
 
     const { name, email, password, role: bodyRole, jobRole, payRate, availability } = await req.json()
     const role = bodyRole || "crew"
+    if (!STAFF_ROLES.includes(role)) return NextResponse.json({ error: "That role cannot be given to a staff login" }, { status: 400 })
 
     if (!name || !email || !password)
       return NextResponse.json({ error: "Name, email and password are required" }, { status: 400 })

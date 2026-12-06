@@ -283,8 +283,8 @@ export default function RestaurantOrders() {
           <h1 style={{ fontSize: 24, fontWeight: 800, marginBottom: 4 }}>Orders</h1>
           <p style={{ color: "var(--c-dim)", fontSize: 14 }}>Real-time order management</p>
         </div>
-        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          <div style={{ display: "flex", background: "var(--c-raised)", border: "1px solid var(--c-border)", borderRadius: 10, overflow: "hidden" }}>
+        <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", flexShrink: 0, background: "var(--c-raised)", border: "1px solid var(--c-border)", borderRadius: 10, overflow: "hidden" }}>
             <button onClick={() => setView("orders")} style={{ padding: "8px 16px", background: view === "orders" ? ACCENT_BG : "transparent", border: "none", color: view === "orders" ? "#fff" : "var(--c-dim)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Live Orders</button>
             <button onClick={() => setView("calendar")} style={{ padding: "8px 16px", background: view === "calendar" ? ACCENT_BG : "transparent", border: "none", color: view === "calendar" ? "#fff" : "var(--c-dim)", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>Calendar</button>
           </div>
@@ -580,7 +580,8 @@ export default function RestaurantOrders() {
         ))}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20 }}>
+      {/* Columns side by side when there is room, stacked on a phone (each needs ~260px). */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
         {[
           { label: "New", statuses: ["new"], color: "#e05555" },
           { label: "Preparing", statuses: ["confirmed", "ready"], color: "#e07030" },

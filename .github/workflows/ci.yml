@@ -38,6 +38,10 @@ jobs:
 
       - name: OS record rules match the Python runtime (shared vectors)
         run: node --experimental-strip-types tests/os/records-vectors.mjs
+      - name: Every dashboard menu link has a page
+        run: node tests/nav/menu-links.mjs
+      - name: Standard menu files every item in the right section
+        run: node --experimental-strip-types tests/nav/standard-menu.mjs
 
       - name: Block critical vulnerabilities
         run: npm audit --omit=dev --audit-level=critical

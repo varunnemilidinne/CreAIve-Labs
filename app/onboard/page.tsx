@@ -1,6 +1,7 @@
 "use client"
+import { useIosApp } from "@/lib/native"
 
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { supabase } from "@/lib/supabase"
 
@@ -30,7 +31,15 @@ interface Result {
   dashboard: string
 }
 
+// Both pages lead to business sign-up, which the iOS app must not offer (App Store rule 3.1.1).
 export default function OnboardPage() {
+  const ios = useIosApp()
+  useEffect(() => { if (ios) window.location.replace("/login") }, [ios])
+  if (ios) return null
+  return <OnboardContent />
+}
+
+function OnboardContent() {
   const router = useRouter()
   const [step, setStep] = useState<"describe" | "email" | "building" | "done">("describe")
   const [description, setDescription] = useState("")

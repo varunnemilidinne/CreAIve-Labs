@@ -1,6 +1,7 @@
 "use client"
+import { useIosApp } from "@/lib/native"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 
 const FEATURES = [
@@ -33,7 +34,15 @@ const STEPS = [
   { num: "03", title: "You run the business", desc: "Jobs appear in your dashboard instantly. Assign crew, track progress, and never miss a beat." },
 ]
 
+// Both pages lead to business sign-up, which the iOS app must not offer (App Store rule 3.1.1).
 export default function DemoPage() {
+  const ios = useIosApp()
+  useEffect(() => { if (ios) window.location.replace("/login") }, [ios])
+  if (ios) return null
+  return <DemoContent />
+}
+
+function DemoContent() {
   const router = useRouter()
   const [activeIndustry, setActiveIndustry] = useState(0)
 

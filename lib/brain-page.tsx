@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase"
 import Link from "next/link"
 
 interface BrainPageProps {
-  businessType: "grooming" | "restaurant" | "landscaping" | "contractor" | "spa" | "clinic"
+  businessType: string // any trade; the briefing API reads the business's own records
   accent: string
   retentionHref: string
   scheduleHref: string

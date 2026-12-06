@@ -1,4 +1,5 @@
 "use client"
+import { useIosApp } from "@/lib/native"
 
 // Signup wizard, built from the "creAIve Signup Flow" design
 // (Desktop/CreAIve Labs Website redesign/creAIve Signup Flow.dc.html).
@@ -223,7 +224,15 @@ function FormError({ children }: { children: ReactNode }) {
 
 /* ─── page ─────────────────────────────────────────────────────── */
 
+// The iOS app never shows business sign-up (App Store rule 3.1.1): send it to sign-in instead.
 export default function SignupPage() {
+  const ios = useIosApp()
+  useEffect(() => { if (ios) window.location.replace("/login") }, [ios])
+  if (ios) return null
+  return <SignupForm />
+}
+
+function SignupForm() {
   const [step, setStep] = useState<Step>(0)
   const [typeIdx, setTypeIdx] = useState<number | null>(null)
   const [store, setStoreState] = useState<Store>({ name: "", street: "", city: "", phone: "", site: "", lat: "", lng: "", desc: "" })

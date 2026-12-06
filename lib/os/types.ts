@@ -41,6 +41,9 @@ export interface OSRecord {
 }
 export interface RangeFlag { field: string; label: string; value: number; min: number | null; max: number | null; direction: "low" | "high" }
 
+/** Shared in every system: AI receptionist, Brain, marketing, customers, back office, team. */
+export const CORE_FEATURES = ["calls", "brain", "marketing", "sms", "reviews", "retention", "expenses", "analytics", "staff"]
+
 export const FEATURE_LABELS: Record<string, string> = {
   calls: "AI calls", brain: "Ask your business", sms: "Text campaigns", marketing: "Marketing and ads", reviews: "Reviews",
   loyalty: "Loyalty", retention: "Win-back", staff: "Team", expenses: "Expenses", analytics: "Reports",

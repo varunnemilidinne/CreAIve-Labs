@@ -2,7 +2,9 @@
 // Loads the signed-in business's published blueprint and exposes an authenticated API helper.
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react"
 import { supabase } from "@/lib/supabase"
+import { businessColor } from "@/lib/business-color"
 import type { OSBlueprint, OSEntity, OSPage } from "@/lib/os/types"
+import { CORE_FEATURES } from "@/lib/os/types"
 
 export class ApiError extends Error {
   constructor(message: string, public status: number, public fields?: Record<string, string>) { super(message) }
@@ -54,9 +56,12 @@ export function OSProvider({ children, fallback }: { children: ReactNode; fallba
     if (!user) { await supabase.auth.signOut({ scope: "local" }); setStatus("signin"); window.location.href = "/login"; return }
     try {
       const d = await osApi("/api/os/blueprint")
-      const bp = d.blueprint as OSBlueprint
+      const raw = d.blueprint as OSBlueprint
+      // The AI team is shared in every system: its pages are always available, whatever the generated plan
+      // switched on. Server-side automations still follow the plan's own feature list.
+      const bp: OSBlueprint = { ...raw, features: [...new Set([...raw.features, ...CORE_FEATURES])] }
       const ents = new Map(bp.entities.map((e) => [e.id, e]))
-      setState({ bp, version: d.version, approved: d.approved, tenant: d.tenant, me: d.me, pendingApprovals: d.pendingApprovals, accent: bp.brand.accent,
+      setState({ bp, version: d.version, approved: d.approved, tenant: d.tenant, me: d.me, pendingApprovals: d.pendingApprovals, accent: businessColor(d.tenant?.id),
         entity: (id) => ents.get(id)!, page: (id) => bp.pages.find((p) => p.id === id),
         pageFor: (eid) => bp.pages.find((p) => p.entity === eid && p.view === "table") ?? bp.pages.find((p) => p.entity === eid), refresh: () => reload.current() })
     } catch (e) {
