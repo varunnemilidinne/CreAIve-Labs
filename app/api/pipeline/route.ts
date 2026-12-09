@@ -368,7 +368,7 @@ CONSTRAINTS:
       await logAgent("builder", "running", "Creating AI phone agent...")
 
       const llm = await retell.llm.create({
-        model: "claude-4.5-haiku",
+        model_config: { type: "cascading", primary: { model: "claude-4.5-haiku" } },
         general_prompt: agentPromptResult.text,
         general_tools: [],
         begin_message: `Thank you for calling ${research.businessName}! How can I help you today?`,

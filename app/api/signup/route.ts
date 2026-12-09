@@ -122,7 +122,7 @@ ${extracted.hours ? `- Our hours: ${extracted.hours}` : ""}`
     let agent: any = { agent_id: null }
     try {
       llm = await retell.llm.create({
-        model: "claude-4.5-haiku",
+        model_config: { type: "cascading", primary: { model: "claude-4.5-haiku" } },
         general_prompt: agentPrompt,
         general_tools: [],
         begin_message: `Thank you for calling ${extracted.businessName}! I'm your AI assistant. How can I help you today?`,

@@ -167,18 +167,18 @@ function AdminDashboardInner() {
   return (
     <div style={{ minHeight: "100vh", background: "#030303", color: "#fff", fontFamily: "system-ui,-apple-system,sans-serif" }}>
       {/* Navbar */}
-      <header style={{ borderBottom: "1px solid #111", background: "#0a0a0a", padding: "16px 24px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <header style={{ borderBottom: "1px solid #111", background: "#0a0a0a", padding: "16px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div style={{ width: 32, height: 32, background: "linear-gradient(135deg,#cc2020,#ff4444)", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 16, color: "#fff" }}>C</div>
           <span style={{ fontWeight: 800, fontSize: 15, letterSpacing: -0.5 }}>
             creAIveLabs <span style={{ color: "#444", fontWeight: 400, fontSize: 13 }}>— Admin</span>
           </span>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "8px 16px", flexWrap: "wrap", minWidth: 0 }}>
           <a href="/dashboard/ops" style={{ fontSize: 12, fontWeight: 700, color: "#50c8a0", textDecoration: "none" }}>Production health</a>
           <a href="/dashboard/notifications" style={{ fontSize: 12, fontWeight: 700, color: "#4a9edd", textDecoration: "none" }}>Notifications</a>
           <a href="/ai/overview" style={{ fontSize: 12, fontWeight: 700, color: "#8250df", textDecoration: "none" }}>AI Control Center</a>
-          <span style={{ fontSize: 12, color: "#444" }}>{user?.email}</span>
+          <span style={{ fontSize: 12, color: "#444", overflowWrap: "anywhere" }}>{user?.email}</span>
           <button onClick={signOut} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "#555", background: "none", border: "none", cursor: "pointer" }}>
             <LogOut size={14} /> Sign out
           </button>
@@ -203,7 +203,7 @@ function AdminDashboardInner() {
         )}
 
         {/* Stats */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16, marginBottom: 36 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 16, marginBottom: 36 }}>
           {stats.map((s) => (
             <a key={s.label} href={s.href} style={{ background: "#0a0a0a", border: "1px solid #111", borderRadius: 16, padding: 20, textDecoration: "none", display: "block" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
@@ -218,7 +218,7 @@ function AdminDashboardInner() {
         </div>
 
         {/* Quick links */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 14, marginBottom: 40 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 14, marginBottom: 40 }}>
           {[
             { title: "Clients",            desc: "Manage all client accounts",                href: "/dashboard/clients" },
             { title: "Client Setup Status",desc: "See what each client still needs to set up", href: "/dashboard/setup" },
@@ -264,16 +264,16 @@ function AdminDashboardInner() {
                   {/* Header row */}
                   <button
                     onClick={() => setExpanded(isOpen ? null : b.id)}
-                    style={{ width: "100%", display: "flex", alignItems: "center", gap: 14, padding: "14px 18px", background: "none", border: "none", cursor: "pointer", textAlign: "left" }}
+                    style={{ width: "100%", display: "flex", alignItems: "center", flexWrap: "wrap", gap: 14, padding: "14px 18px", background: "none", border: "none", cursor: "pointer", textAlign: "left" }}
                   >
                     <div style={{ width: 36, height: 36, borderRadius: 10, background: `${color}18`, display: "flex", alignItems: "center", justifyContent: "center", color, flexShrink: 0 }}>
                       {STATUS_ICON[b.status]}
                     </div>
-                    <div style={{ flex: 1 }}>
+                    <div style={{ flex: "1 1 160px", minWidth: 0 }}>
                       <div style={{ fontSize: 14, fontWeight: 700, color: "#e8e8e8" }}>{b.business_name}</div>
                       <div style={{ fontSize: 12, color: "#444", marginTop: 2 }}>
                         {b.business_type} · {new Date(b.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
-                        {b.dashboard_url && <span style={{ marginLeft: 8, color: "#50c8a0" }}>→ {b.dashboard_url}</span>}
+                        {b.dashboard_url && <span style={{ marginLeft: 8, color: "#50c8a0", overflowWrap: "anywhere" }}>→ {b.dashboard_url}</span>}
                       </div>
                     </div>
                     <span style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11, fontWeight: 600, color, padding: "3px 10px", background: `${color}18`, borderRadius: 99 }}>
@@ -285,7 +285,7 @@ function AdminDashboardInner() {
                       const label = triggering === b.id ? "Starting..." : isComplete ? "Rebuild" : isActive ? "Running..." : "Build"
                       const btnColor = isComplete ? "#6366f1" : isActive ? "#4a9edd" : "#cc2020"
                       return (
-                        <div style={{ display: "flex", gap: 6, alignItems: "center" }} onClick={e => e.stopPropagation()}>
+                        <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }} onClick={e => e.stopPropagation()}>
                           {/* Stop — always visible for active builds */}
                           {isActive && (
                             <button
@@ -336,7 +336,7 @@ function AdminDashboardInner() {
                             : "No research data saved for this build."}
                         </p>
                       ) : (
-                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: 16 }}>
 
                           {/* Core workflow */}
                           {r.coreWorkflow?.length > 0 && (
@@ -450,7 +450,7 @@ function AdminDashboardInner() {
               </div>
 
               {/* Summary row */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12, marginBottom: 20 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 12, marginBottom: 20 }}>
                 {[
                   { label: "Total Builds", value: builds.length, color: "#e8e8e8", fmt: (v: number) => String(v) },
                   { label: "Completed", value: completedBuilds.filter(b => b.status !== "failed").length, color: "#50c8a0", fmt: (v: number) => String(v) },

@@ -2,7 +2,7 @@ import type { CapacitorConfig } from "@capacitor/cli"
 
 const config: CapacitorConfig = {
   appId: "com.creaivelabs.app",
-  appName: "creAIve Labs",
+  appName: "CreAIve Labs",
   webDir: "out",
   server: {
     url: "https://app.creaivelabs.com",

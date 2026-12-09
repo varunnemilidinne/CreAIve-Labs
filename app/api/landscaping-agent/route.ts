@@ -37,7 +37,7 @@ RULES:
 - Never quote specific prices — say "our team will provide a quote"`
 
     const llm = await retell.llm.create({
-      model: "claude-4.5-haiku",
+      model_config: { type: "cascading", primary: { model: "claude-4.5-haiku" } },
       general_prompt: prompt,
       general_tools: [],
       begin_message: `Thank you for calling ${name}! I'm your AI assistant. How can I help you today?`,

@@ -34,6 +34,25 @@ html, body {
   text-size-adjust: 100%;
 }
 
+/* iPhone zooms the whole page in when you tap a field whose text is under 16px, and does not zoom
+   back out, so the page ends up cut off on the right (seen in the iOS app on Marketing).
+   16px on touch screens stops that without turning off pinch-zoom. !important beats the inline
+   fontSize: 13/14 the dashboards set on their fields. */
+@media (pointer: coarse) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+/* iPhone gives date/time fields a fixed minimum width, so in a two-column row the date field
+   pushed past its column and over the time field. */
+input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"] {
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

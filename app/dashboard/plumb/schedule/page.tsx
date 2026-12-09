@@ -311,14 +311,15 @@ export default function SchedulePage() {
       </div>
 
       {/* Week Navigation */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 20, marginBottom: 24 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", flexWrap: "wrap", gap: 12, marginBottom: 24 }}>
         <button onClick={() => setWeekOffset((w) => w - 1)} style={{ width: 36, height: 36, borderRadius: 8, background: "#0a0a0a", border: "1px solid #111", color: "#e5e5e5", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}>‹</button>
-        <span style={{ color: "#fff", fontWeight: 600, fontSize: 15, minWidth: 220, textAlign: "center" }}>{weekLabel}</span>
+        <span style={{ color: "#fff", fontWeight: 600, fontSize: 15, minWidth: 0, textAlign: "center" }}>{weekLabel}</span>
         <button onClick={() => setWeekOffset((w) => w + 1)} style={{ width: 36, height: 36, borderRadius: 8, background: "#0a0a0a", border: "1px solid #111", color: "#e5e5e5", cursor: "pointer", fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" }}>›</button>
         <button onClick={() => setWeekOffset(0)} style={{ padding: "6px 12px", background: "#0a0a0a", border: "1px solid #111", color: "#555", borderRadius: 6, cursor: "pointer", fontSize: 12 }}>Today</button>
       </div>
 
       {/* 7-day grid */}
+      <div style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 10, minWidth: 900 }}>
         {weekDates.map((date, idx) => {
           const dateStr = toDateStr(date);
@@ -374,6 +375,7 @@ export default function SchedulePage() {
             </div>
           );
         })}
+      </div>
       </div>
 
       {/* Legend */}
